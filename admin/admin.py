@@ -220,8 +220,8 @@ def logout():
 # Game asset routes (restricted to extracted/assets/, path-traversal safe)
 # ---------------------------------------------------------------------------
 @app.route('/game_assets/<path:relpath>')
-@login_required
 def game_assets(relpath):
+    # public: game images only (needed by the login page logo); path-safe
     """Serve any file under extracted/assets/ after normalizing the path."""
     base = os.path.abspath(ASSETS_DIR)
     full = os.path.abspath(os.path.join(base, relpath))

@@ -64,10 +64,12 @@ class Hub:
         except Exception:
             pass
 
-    def publish(self, channel: str, message: dict, sender=None):
-        """relay message to all subscribers of channel (except sender)."""
+    def publish(self, channel: str, message: dict, sender=None, echo=True):
+        """relay message to subscribers of channel. Echo to sender too (the
+        client's chat view appends received messages; without echo a solo
+        player never sees their own message arrive)."""
         for conn in self.subscribers(channel):
-            if conn is not sender:
+            if conn is not sender or echo:
                 self.send(conn, message)
 
     def publish_to_player(self, player_id, message: dict):

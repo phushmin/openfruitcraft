@@ -32,6 +32,10 @@ FRUITS = _load('fruits.json')
 
 # shop item id -> (price gold, min player level, label, composition, kind)
 # composition: list of (count, (min_level, max_level)) — levels are CARD levels
+# fruit taxonomy (verified against Persian names in the game):
+#   cat 0 = regular fruits            cat 2 = MONSTERS ("میوه هیولا": شیطان، زامبی، …)
+#   cat 1 = Norooz event (*C)         cat 3 = CRYSTAL (کدو، ستاره، اژدها، … veteran bases)
+#   cat 4 = veteran warriors (زخمی، زبلوس، …)   cat 5 = limited (*F)
 PACK_SPECS = {
     1:  (600,      1,  'Brown Pack',    [(2, (1, 1))],        'normal'),
     2:  (2000,     1,  'Green Pack',    [(2, (2, 2))],        'normal'),
@@ -42,8 +46,11 @@ PACK_SPECS = {
     7:  (110000,   10, 'Platinum Pack', [(2, (5, 6))],        'normal'),
     8:  (350000,   20, 'Black Pack',    [(2, (6, 7))],        'normal'),
     16: (2500000,  50, 'Monsters Pack', [(1, None)],          'monster'),
-    25: (3000000,  50, 'Angels Pack',   [(1, None)],          'angel'),
+    25: (3000000,  50, 'Angels Pack',   [(1, None)],          'crystal'),
 }
+
+CATEGORY_NAMES = {0: 'normal', 1: 'norooz-event', 2: 'monster',
+                  3: 'crystal', 4: 'veteran-warrior', 5: 'limited'}
 
 # legacy alias used by older code paths: id -> (price, min_level)
 GOLD_PACKS = {pid: (spec[0], spec[1]) for pid, spec in PACK_SPECS.items()}
@@ -62,12 +69,13 @@ def fruit_category(cdef):
 
 
 def _pool(kind, lvl_range=None, include_veteran=False):
-    """candidate base cards for a pack. Veteran cards only drop from the
-    Angels Pack (category 3 fruits are all veteran cards)."""
-    want_cat = {'normal': (0,), 'monster': (4,), 'angel': (3,)}[kind]
+    """candidate base cards for a pack.
+    Monsters Pack -> category 2 (میوه هیولا); Angels/Crystal Pack -> category 3
+    (کریستال veteran bases: کدو، ستاره، اژدها، …)."""
+    want_cat = {'normal': (0,), 'monster': (2,), 'crystal': (3,)}[kind]
     out = []
     for c in CARDS.values():
-        if c.get('veteran_level') and not (include_veteran or kind == 'angel'):
+        if c.get('veteran_level') and not (include_veteran or kind == 'crystal'):
             continue
         if fruit_category(c) not in want_cat:
             continue

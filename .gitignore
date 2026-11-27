@@ -35,3 +35,8 @@ server/fruitcraft.db-shm
 server/fruitcraft.db-wal
 admin/admin_panel.log
 admin/*.log
+
+# screenshots
+t_*.png
+*.png.idsig
+!extracted/**

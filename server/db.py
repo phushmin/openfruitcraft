@@ -95,6 +95,8 @@ CREATE TABLE IF NOT EXISTS tribes (
     cooldown_level INTEGER DEFAULT 0,
     evolution_level INTEGER DEFAULT 0,
     bank_level INTEGER DEFAULT 0,
+    mine_level INTEGER DEFAULT 0,
+    mainhall_level INTEGER DEFAULT 0,
     created_at INTEGER
 );
 CREATE TABLE IF NOT EXISTS tribe_requests (
@@ -168,7 +170,7 @@ def init_db():
         if col not in cols:
             conn.execute(f'ALTER TABLE players ADD COLUMN {col} {typedef}')
     tcols = {r['name'] for r in q('PRAGMA table_info(tribes)')}
-    for col in ('score', 'weekly_score', 'weekly_rank'):
+    for col in ('score', 'weekly_score', 'weekly_rank', 'mine_level', 'mainhall_level'):
         if col not in tcols:
             conn.execute(f'ALTER TABLE tribes ADD COLUMN {col} INTEGER DEFAULT 0')
     conn.commit()

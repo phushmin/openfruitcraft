@@ -1,0 +1,1 @@
+Terminated                 python3 run.py "$API_PORT" "$CHAT_PORT" >> server.log 2>&1

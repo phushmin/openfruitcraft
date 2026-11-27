@@ -148,8 +148,31 @@ def ensure_tribe_dict(tribe_id):
             "donates_number": t['gold'] // 1000,
             "defense_building_level": t['defense_level'], "offense_building_level": t['offense_level'],
             "cooldown_building_level": t['cooldown_level'], "evolution_building_level": t['evolution_level'],
-            "bank_building_level": t['bank_level'], "mainhall_building_level": 1,
+            "bank_building_level": t['bank_level'],
+            "mainhall_building_level": t.get('mainhall_level', 0) or 0,
+            "mine_building_level": t.get('mine_level', 0) or 0,
             "total_member_gold": 0}
+
+
+def progress_bundle(p):
+    """Ladder campaign state — the client's ladder UI (بسته‌های ترقی) reads
+    progress_bundle.{start_time,finish_time,min_level,max_level,step,data}
+    with data items {purchase_type,package_type,gold_amount,nectar_amount,
+    fill_potion,boost_pack_type,card_info,gold_pack_info,discount_ratio}."""
+    step = int(p.get('ladder_step', 0) or 0)
+    now = G.now()
+    data = {}
+    for i in range(1, 11):
+        data[str(i)] = {
+            "purchase_type": "free", "package_type": (i - 1) % 3,
+            "description": f"Ladder reward step {i}",
+            "gold_amount": 2000 * i,
+            "nectar_amount": (10 * i) if i % 2 == 0 else 0,
+            "fill_potion": False, "boost_pack_type": None,
+            "card_info": [], "discount_ratio": 0,
+        }
+    return {"start_time": now - 86400 * 3, "finish_time": now + 86400 * 4,
+            "min_level": 1, "max_level": 999, "step": step, "data": data}
 
 
 def achievements_blob(player):
@@ -184,7 +207,8 @@ def full_player_state(p, client_version='1.0'):
         "prev_league_id": 0, "prev_league_rank": 0,
         "league_remaining_time": 86400 * 3,
         "avatar_id": p.get('avatar_id', 1),
-        "avatars": jget(p, 'avatars', []) or [], "owned_avatars": jget(p, 'avatars', []) or [1],
+        "avatars": [str(a) for a in (jget(p, 'avatars', []) or ['1', '2', '3'])],
+        "owned_avatars": [str(a) for a in (jget(p, 'avatars', []) or ['1', '2', '3'])],
         "avatar_slots": 0,
         "mood_id": p.get('mood_id', 0), "gender": p.get('gender', 0),
         "birth_year": p.get('birth_year', 0), "phone": p.get('phone') or '',
@@ -258,7 +282,7 @@ def full_player_state(p, client_version='1.0'):
         "purchase_deposits_to_bank": False,
         "firstChatId": 0, "mobile_number_verified": True,
         "trainer": None, "hero_max_rarity": 0,
-        "bonus_remaining_time": 0, "progress_bundle": None,
+        "bonus_remaining_time": 0, "progress_bundle": progress_bundle(p),
         "durable_buildings_name": True,
         "show_task_until_levelup": True,
     }
@@ -472,10 +496,26 @@ def battle_quest():
     now = G.now()
     for c in my_cards:
         execute('UPDATE cards SET last_used_at=? WHERE id=?', (now, c['id']))
-    # quest boss scales with player level
-    boss_power = 20 + me['level'] * 25 + G.now() % 7
-    won, _ = G.run_battle(me, my_cards, None, boss_power)
-    gold_added = (30 + me['level'] * 15) if won else -20
+    # quest boss power — mirrors the client's getQuestPower curve so the
+    # server's `outcome` agrees with the client-side battle animation:
+    # realPower = max(QUEST_DEFENCE_MIN, floor(NEW_QUEST_COEF * q^NEW_QUEST_EXPONENT))
+    me_q = me.get('q', 0) or 0
+    real_power = max(int(G.CONSTANTS.get('QUEST_DEFENCE_MIN', 40)),
+                     int((G.CONSTANTS.get('NEW_QUEST_COEF', 0.4761)
+                          * (me_q ** G.CONSTANTS.get('NEW_QUEST_EXPONENT', 1.0786))) // 1))
+    boss_mode = (me_q % 10 == 9)   # every 10th quest is a boss (visual only)
+    if boss_mode:
+        real_power *= int(G.CONSTANTS.get('QUEST_BOSS_POWER_MULTIPLIER', 2))
+    attack_power = sum(c['power'] for c in my_cards)
+    won = attack_power >= real_power
+    # gold per live curve: INITIAL_QUEST_GOLD_REWARD at first quest, then
+    # QUEST_GOLD + level * QUEST_GOLD_LEVEL_MULTIPLIER; loss = INITIAL_QUEST_GOLD_LOSS
+    if won:
+        gold_added = (int(G.CONSTANTS.get('INITIAL_QUEST_GOLD_REWARD', 40)) if me_q < 2
+                      else int(G.CONSTANTS.get('QUEST_GOLD', 120))
+                      + me['level'] * int(G.CONSTANTS.get('QUEST_GOLD_LEVEL_MULTIPLIER', 2)))
+    else:
+        gold_added = -int(G.CONSTANTS.get('INITIAL_QUEST_GOLD_LOSS', 20))
     update_player(me['id'], total_quests=me.get('total_quests', 0) + 1,
                   total_battles=me.get('total_battles', 0) + 1, q=me.get('q', 0) + 1)
     if won:
@@ -483,8 +523,9 @@ def battle_quest():
     else:
         update_player(me['id'], lost_battle_num=me.get('lost_battle_num', 0) + 1)
     me2 = q('SELECT * FROM players WHERE id=?', (me['id'],), one=True)
-    data = finish_battle_response(me2, won, gold_added, xp_added=(2 if won else 1),
-                                  boss_mode=False)
+    data = finish_battle_response(me2, won, gold_added,
+                                  xp_added=(int(G.CONSTANTS.get('BATTLE_QUEST_MULTIPLIER', 6) // 3) if won else 1),
+                                  boss_mode=boss_mode)
     data["tribe_gold"] = me2['tribe_id'] and 100 or None
     return respond(ok(data))
 
@@ -495,16 +536,19 @@ def battle_scout():
     if not me:
         return respond(err(116))
     body, _ = parse_body()
+    raw = body.get('player_id') or body.get('opponent_id') or body.get('id')
     try:
-        opponent_id = int(body.get('opponent_id'))
+        opponent_id = int(raw)
     except (TypeError, ValueError):
         return respond(err(119))
     d = q('SELECT * FROM players WHERE id=?', (opponent_id,), one=True)
     if not d:
         return respond(err(125))
-    cards = q('SELECT * FROM cards WHERE player_id=? ORDER BY power DESC LIMIT 5', (d['id'],))
-    return respond(ok({"cards": [card_dict(c) for c in cards],
-                       "def_power": G.deck_power(d['id'], dbm.db())}))
+    # live response: the opponent's defense deck as a plain list of cards
+    cards = q('SELECT * FROM cards WHERE player_id=? AND slot="defense" ORDER BY power DESC LIMIT 5', (d['id'],))
+    if not cards:
+        cards = q('SELECT * FROM cards WHERE player_id=? ORDER BY power DESC LIMIT 5', (d['id'],))
+    return respond(ok([card_dict(c) for c in cards]))
 
 
 # ---------------------------------------------------------------------------
@@ -621,10 +665,8 @@ def cards_enhance():
         execute('DELETE FROM cards WHERE id=?', (m['id'],))
     execute('UPDATE cards SET power=? WHERE id=?', (new_power, cid))
     update_player(me['id'], gold=me['gold'] - gold_cost)
-    updated = q('SELECT * FROM cards WHERE id=?', (cid,), one=True)
-    return respond(ok({"card": card_dict(updated), "cards": [card_dict(updated)],
-                       "gold": me['gold'] - gold_cost, "gold_cost": gold_cost,
-                       "power": new_power}))
+    # client: mainPlayer.cards[id].power = data.card (number!) + data.gold
+    return respond(ok({"gold": me['gold'] - gold_cost, "card": new_power}))
 
 
 @app.route('/cards/nectarify', methods=['POST'])
@@ -647,50 +689,56 @@ def cards_nectarify():
     new_power = min(card['power'] + 25, cdef.get('powerLimit', 9999))
     execute('UPDATE cards SET power=? WHERE id=?', (new_power, cid))
     update_player(me['id'], nectar=me['nectar'] - nectar_cost)
-    updated = q('SELECT * FROM cards WHERE id=?', (cid,), one=True)
-    return respond(ok({"card": card_dict(updated), "cards": [card_dict(updated)],
-                       "nectar": me['nectar'] - nectar_cost}))
+    # client: data.nectar + data.card = new power (number)
+    return respond(ok({"nectar": me['nectar'] - nectar_cost, "card": new_power}))
 
 
 @app.route('/cards/evolve', methods=['POST'])
 def cards_evolve():
+    """جهش کارت: client posts {"sacrifices": "[id1,id2]"} (the card to evolve
+    and its same-base partner) — no card_id field; response data.card = evolved."""
     me = current_player()
     if not me:
         return respond(err(116))
     body, _ = parse_body()
     try:
-        cid = int(body.get('card_id'))
-    except (TypeError, ValueError):
+        ids = body.get('sacrifices')
+        if isinstance(ids, str):
+            ids = json.loads(ids or '[]')
+        ids = [int(x) for x in (ids or [])][:2]
+    except Exception:
+        return respond(err(118))
+    if len(ids) < 2:
+        return respond(err(133))
+    rows = [q('SELECT * FROM cards WHERE id=? AND player_id=?', (cid, me['id']), one=True)
+            for cid in ids]
+    if not all(rows):
         return respond(err(102))
-    card = q('SELECT * FROM cards WHERE id=? AND player_id=?', (cid, me['id']), one=True)
-    if not card:
-        return respond(err(102))
+    card, partner = rows[0], rows[1]
     cdef = G.base_card(card['base_card_id'])
     rarity = cdef.get('rarity', 1)
     if rarity >= G.RARITY_LIMIT:
         return respond(err(131))
-    # partner: same base card
-    partner = q('SELECT * FROM cards WHERE player_id=? AND base_card_id=? AND id != ? '
-                'ORDER BY power DESC LIMIT 1', (me['id'], card['base_card_id'], cid), one=True)
-    if not partner:
+    if partner['base_card_id'] != card['base_card_id']:
         return respond(err(133))
-    # find evolved version: same fruit, next rarity, closest power
+    # evolved version: same fruit, next rarity
     fruit = cdef.get('fruitId')
     candidates = [c for c in G.CARDS.values()
                   if c.get('fruitId') == fruit and c.get('rarity') == rarity + 1]
     if not candidates:
         return respond(err(132))
-    target = min(candidates, key=lambda c: abs(c['power'] - max(card['power'], partner['power'])))
+    best_power = max(card['power'], partner['power'])
+    target = min(candidates, key=lambda c: abs(c['power'] - best_power))
     gold_cost = 500 * rarity
     if me['gold'] < gold_cost:
-        return respond(err(201))
+        return respond(err(183, arguments=[gold_cost - me['gold']]))
     execute('DELETE FROM cards WHERE id IN (?,?)', (card['id'], partner['id']))
     new_id = execute('INSERT INTO cards (player_id, base_card_id, power) VALUES (?,?,?)',
                      (me['id'], target['id'], target['power']))
     update_player(me['id'], gold=me['gold'] - gold_cost)
     newc = q('SELECT * FROM cards WHERE id=?', (new_id,), one=True)
     return respond(ok({"card": card_dict(newc), "cards": [card_dict(newc)],
-                       "gold": me['gold'] - gold_cost, "gold_cost": gold_cost,
+                       "gold": me['gold'] - gold_cost,
                        "base_card_id": target['id']}))
 
 
@@ -711,9 +759,13 @@ def cards_potionize():
         return respond(err(203))
     execute('UPDATE cards SET power=power*2 WHERE id=?', (cid,))
     update_player(me['id'], potion_number=me['potion_number'] - 1)
+    me2 = q('SELECT * FROM players WHERE id=?', (me['id'],), one=True)
     updated = q('SELECT * FROM cards WHERE id=?', (cid,), one=True)
-    return respond(ok({"card": card_dict(updated), "cards": [card_dict(updated)],
-                       "potion_number": me['potion_number'] - 1}))
+    # client: data.nectar + data.player_potion + data.gold
+    return respond(ok({"card": card_dict(updated),
+                       "nectar": me2.get('nectar', 0) or 0,
+                       "player_potion": me2.get('potion_number', 0) or 0,
+                       "gold": me2['gold']}))
 
 
 @app.route('/cards/collection', methods=['POST'])
@@ -1057,17 +1109,19 @@ def player_deposittobank():
         return respond(err(116))
     body, _ = parse_body()
     try:
-        amount = int(body.get('amount'))
+        amount = int(body.get('gold') or body.get('amount') or 0)
     except (TypeError, ValueError):
         return respond(err(106))
     if amount <= 0 or me['gold'] < amount:
         return respond(err(201))
-    fee = int(amount * 0.1)
-    update_player(me['id'], gold=me['gold'] - amount,
-                  bank_balance=me['bank_balance'] + amount - fee)
-    return respond(ok({"gold": me['gold'] - amount,
-                       "bank_account_balance": me['bank_balance'] + amount - fee,
-                       "fee": fee}))
+    # fee per live behaviour (~8% observed: deposit 1000 -> 2920 left w/o bank)
+    fee = int(amount * 0.08)
+    added = amount - fee
+    new_balance = (me.get('bank_balance') or 0) + added
+    update_player(me['id'], gold=me['gold'] - amount, bank_balance=new_balance)
+    return respond(ok({"added_balance": added,
+                       "bank_account_balance": new_balance,
+                       "player_gold": me['gold'] - amount}))
 
 
 @app.route('/player/withdrawfrombank', methods=['POST'])
@@ -1077,14 +1131,16 @@ def player_withdrawfrombank():
         return respond(err(116))
     body, _ = parse_body()
     try:
-        amount = int(body.get('amount'))
+        amount = int(body.get('gold') or body.get('amount') or 0)
     except (TypeError, ValueError):
         return respond(err(106))
-    if amount <= 0 or me['bank_balance'] < amount:
+    if amount <= 0 or (me.get('bank_balance') or 0) < amount:
         return respond(err(201))
-    update_player(me['id'], gold=me['gold'] + amount, bank_balance=me['bank_balance'] - amount)
-    return respond(ok({"gold": me['gold'] + amount,
-                       "bank_account_balance": me['bank_balance'] - amount}))
+    new_balance = me['bank_balance'] - amount
+    update_player(me['id'], gold=me['gold'] + amount, bank_balance=new_balance)
+    return respond(ok({"removed_balance": amount,
+                       "bank_account_balance": new_balance,
+                       "player_gold": me['gold'] + amount}))
 
 
 @app.route('/player/comeback', methods=['POST'])
@@ -1103,17 +1159,22 @@ def player_redeemgift():
         return respond(err(116))
     body, _ = parse_body()
     code = str(body.get('code') or '')
-    # gift codes defined in kv table (admin-settable)
+    # gift codes defined in kv table (admin-settable); unknown -> 252 (live behaviour)
     kv = q('SELECT v FROM kv WHERE k=?', ('gift_' + code,), one=True)
     if not kv:
-        return respond(err(100))
+        return respond(err(252))
     try:
         reward = json.loads(kv['v'])
     except Exception:
         reward = {"gold": 1000}
     gold = me['gold'] + int(reward.get('gold', 0))
     update_player(me['id'], gold=gold)
-    return respond(ok({"gold": gold, "reward": reward}))
+    if reward.get('nectar'):
+        update_player(me['id'], nectar=(me.get('nectar', 0) or 0) + int(reward['nectar']))
+    return respond(ok({"gold": gold,
+                       "nectar": (me.get('nectar', 0) or 0) + int(reward.get('nectar', 0) or 0),
+                       "items": reward.get('items') or [],
+                       "message": reward.get('message') or "Gift redeemed!"}))
 
 
 @app.route('/player/claimfbreward', methods=['POST'])
@@ -1253,8 +1314,26 @@ def device_constants():
 
 @app.route('/config.json', methods=['GET'])
 def config_json():
-    # ResourceManager remote config — plain JSON
-    return plain(_load_raw('constants.json'))
+    """Remote asset manifest: {status, data:{files: {path: md5}}} — the client
+    downloads changed assets (splash bg, seasonal home bgs, shop bundles)
+    from /cardpool/<path>. Manifest mirrors the live server."""
+    import hashlib
+    root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                        os.pardir, 'extracted', 'assets'))
+    files = {}
+    manifest = _load_raw('asset_manifest.json')
+    if isinstance(manifest, dict) and 'files' in manifest:
+        files = manifest['files']
+    else:
+        for rel in ['Splash/FC-SplashBackground.png', 'Home/FC-home-bg-winter.png',
+                    'Home/fc-home-bg-norouz.png', 'Home/FC-home-bg.png']:
+            p = os.path.join(root, rel)
+            if os.path.exists(p):
+                files[rel] = hashlib.md5(open(p, 'rb').read()).hexdigest().upper()
+        extra = _load_raw('asset_manifest_extra.json')
+        if isinstance(extra, dict):
+            files.update(extra)
+    return plain({"status": True, "data": {"files": files}})
 
 
 @app.route('/statistics/log', methods=['POST'])
@@ -1658,17 +1737,25 @@ def tribe_upgrade():
     if _tribe_role(me) not in ('chief', 'coach') or not me.get('tribe_id'):
         return respond(err(116))
     tribe = q('SELECT * FROM tribes WHERE id=?', (me['tribe_id'],), one=True)
-    col = {1003: 'defense_level', 1002: 'offense_level', 1004: 'cooldown_level',
-           1005: 'evolution_level', 1007: 'bank_level'}.get(btype)
+    col = {1001: 'mine_level', 1002: 'offense_level', 1003: 'defense_level',
+           1004: 'cooldown_level', 1005: 'mainhall_level',
+           1006: 'evolution_level', 1007: 'bank_level'}.get(btype)
     if not col:
         return respond(err(134))
-    cost = 5000 * (tribe[col] + 1)
-    if tribe['gold'] < cost:
-        return respond(err(201))
+    # cost from the live Building_UpgradeCosts tables (per building, per level)
+    cost_table = {1001: 'gold_building_upgrade_cost', 1002: 'offense_building_upgrade_cost',
+                  1003: 'defense_building_upgrade_cost', 1004: 'cooldown_building_upgrade_cost',
+                  1005: 'mainhall_building_upgrade_cost', 1007: 'bank_building_upgrade_cost'}
+    costs = G.CONSTANTS.get(cost_table.get(btype, ''), {}) or {}
+    level = tribe.get(col, 0) or 0
+    cost = int(costs.get(str(level + 1), costs.get(str(level), 5000 * (level + 1))))
+    if (tribe.get('gold') or 0) < cost:
+        return respond(err(183, arguments=[max(0, cost - (tribe.get('gold') or 0))]))
     execute(f'UPDATE tribes SET {col}={col}+1, gold=gold-? WHERE id=?',
             (cost, me['tribe_id']))
-    return respond(ok({"level": tribe[col] + 1, "tribe_gold": tribe['gold'] - cost,
-                       "cost": cost}))
+    return respond(ok({"level": level + 1, "tribe_gold": (tribe.get('gold') or 0) - cost,
+                       "tribe": ensure_tribe_dict(me['tribe_id']),
+                       "building_type": btype, "cost": cost}))
 
 
 @app.route('/tribe/reportchat', methods=['POST'])
@@ -1939,8 +2026,9 @@ def message_system():
     me = current_player()
     rows = q('SELECT * FROM system_messages WHERE player_id=0 OR player_id=? ORDER BY id DESC '
              'LIMIT 50', ((me or {}).get('id', 0),))
-    msgs = [{"id": r['id'], "text": r['text'], "creationDate": r['created_at'],
-             "sender": "System", "messageType": 2} for r in rows]
+    # client message schema (Models.Message / TestServer.lua)
+    msgs = [{"message_sender": "Fruitcraft", "message_date": r['created_at'],
+             "message_text": r['text'], "message_type": 3} for r in rows]
     return respond(ok({"messages": msgs}))
 
 
@@ -1951,8 +2039,8 @@ def message_tribebroadcast():
         return respond(ok({"messages": []}))
     rows = q('SELECT * FROM chat_messages WHERE room=? ORDER BY id DESC LIMIT 50',
              (f'tribe{me["tribe_id"]}',))
-    msgs = [{"id": r['id'], "text": r['text'], "sender": r['sender'], "messageType": 1,
-             "creationDate": r['created_at']} for r in rows]
+    msgs = [{"message_sender": r['sender'], "message_date": r['created_at'],
+             "message_text": r['text'], "message_type": 2} for r in rows]
     return respond(ok({"messages": msgs}))
 
 

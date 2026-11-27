@@ -182,7 +182,7 @@ def scenario_packs():
             if pid in (1, 2, 3, 4, 5, 6, 7, 8):
                 if cat != 0 or cdef.get('veteran_level'):
                     ok_pool = False
-            elif pid == 16 and cat != 4:
+            elif pid == 16 and cat != 2:
                 ok_pool = False
             elif pid == 25 and cat != 3:
                 ok_pool = False
@@ -436,6 +436,114 @@ def scenario_chat_hub():
         check('chat hub accepts subscribe/publish/unsubscribe', False, str(e)[:60])
 
 
+def scenario_new_endpoints():
+    """Live-shaped flows: scout, bank deposit/withdraw, gift code, evolve,
+    enhance multi, avatars, progress bundle ladder, chat message shapes."""
+    print('== scenario: live-shaped endpoints (scout/bank/gift/evolve/ladder)')
+    import json as _json
+    a = Client(fresh_udid('live'))
+    d = a.load()['data']
+    # avatars must be a list of strings
+    check('avatars is list of strings', isinstance(d.get('avatars'), list)
+          and all(isinstance(x, str) for x in d['avatars']), f"got {d.get('avatars')}")
+    check('progress_bundle ladder present', isinstance(d.get('progress_bundle'), dict)
+          and 'step' in d['progress_bundle'] and isinstance(d['progress_bundle'].get('data'), dict))
+    # scout with player_id param (client field name)
+    r = a.request('battle/getopponents', {})
+    opps = (r.get('data') or {}).get('players') or []
+    if opps:
+        r = a.request('battle/scout', {'player_id': opps[0]['id']})
+        check('scout accepts player_id + list response',
+              r.get('status') is True and isinstance(r.get('data'), list),
+              f"got {json.dumps(r.get('data'))[:80]}")
+    # bank deposit with `gold` param + live response fields
+    import sqlite3
+    dbpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'server', 'fruitcraft.db')
+    db = sqlite3.connect(dbpath)
+    db.execute('UPDATE players SET level=10, gold=10000, bank_balance=2000 WHERE udid=?', (a.udid,))
+    db.commit(); db.close()
+    r = a.request('player/deposittobank', {'gold': 1000})
+    dd = r.get('data') or {}
+    check('deposit(gold param) live shape',
+          r.get('status') is True and all(k in dd for k in
+          ['added_balance', 'bank_account_balance', 'player_gold']), json.dumps(dd)[:100])
+    r = a.request('player/withdrawfrombank', {'gold': 500})
+    dd = r.get('data') or {}
+    check('withdraw(gold param) live shape',
+          r.get('status') is True and 'removed_balance' in dd and 'player_gold' in dd,
+          json.dumps(dd)[:100])
+    # gift code unknown -> 252
+    r = a.request('player/redeemgift', {'code': 'NOSUCHCODE'})
+    check('unknown gift code -> 252',
+          r.get('status') is False and r.get('data', {}).get('code') == 252,
+          json.dumps(r.get('data'))[:80])
+    # known gift code (kv)
+    db = sqlite3.connect(dbpath)
+    db.execute("INSERT OR REPLACE INTO kv (k, v) VALUES ('gift_WELCOME', '{\"gold\": 5000}')")
+    db.commit(); db.close()
+    r = a.request('player/redeemgift', {'code': 'WELCOME'})
+    dd = r.get('data') or {}
+    check('gift code grants gold', r.get('status') is True and dd.get('gold', 0) >= 5000,
+          json.dumps(dd)[:80])
+    # evolve: sacrifices param (جهش)
+    import sqlite3 as s3
+    db = s3.connect(dbpath)
+    db.execute('UPDATE players SET gold=1000000 WHERE udid=?', (a.udid,))
+    db.commit(); db.close()
+    d = a.load()['data']
+    cards = d['cards']
+    same_base = {}
+    for c_ in cards:
+        same_base.setdefault(c_['base_card_id'], []).append(c_['id'])
+    pair = next((v for v in same_base.values() if len(v) >= 2), None)
+    if pair:
+        r = a.request('cards/evolve', {'sacrifices': _json.dumps(pair[:2])})
+        dd = r.get('data') or {}
+        check('evolve(sacrifices) returns card dict + gold',
+              r.get('status') is True and isinstance(dd.get('card'), dict) and 'gold' in dd,
+              json.dumps(dd)[:120])
+    else:
+        # give the player a duplicate card
+        db = sqlite3.connect(dbpath)
+        base = cards[0]['base_card_id']
+        db.execute('INSERT INTO cards (player_id, base_card_id, power) VALUES (?,?,40)',
+                   (d['id'], base))
+        db.commit(); db.close()
+        d = a.load()['data']
+        ids = [c_['id'] for c_ in d['cards'] if c_['base_card_id'] == base][:2]
+        r = a.request('cards/evolve', {'sacrifices': _json.dumps(ids)})
+        dd = r.get('data') or {}
+        check('evolve(sacrifices) returns card dict + gold',
+              r.get('status') is True and isinstance(dd.get('card'), dict) and 'gold' in dd,
+              json.dumps(dd)[:120])
+    # enhance multi: response card = new power NUMBER
+    d = a.load()['data']
+    c0 = d['cards'][0]
+    db = sqlite3.connect(dbpath)
+    for _ in range(2):
+        db.execute('INSERT INTO cards (player_id, base_card_id, power) VALUES (?,?,20)',
+                   (d['id'], c0['base_card_id']))
+    db.commit(); db.close()
+    d = a.load()['data']
+    mats = [c_['id'] for c_ in d['cards']
+            if c_['base_card_id'] == c0['base_card_id'] and c_['id'] != c0['id']][:2]
+    if mats:
+        r = a.request('cards/enhance', {'card_id': c0['id'], 'sacrifices': _json.dumps(mats)})
+        dd = r.get('data') or {}
+        check('enhance multi: card field = new power number',
+              r.get('status') is True and isinstance(dd.get('card'), int) and 'gold' in dd,
+              json.dumps(dd)[:100])
+    # chat message shapes
+    r = a.request('message/systemmessages', {'chat_id': 0})
+    msgs = (r.get('data') or {}).get('messages') or []
+    check('systemmessages live shape', r.get('status') is True and isinstance(msgs, list)
+          and all('message_sender' in m and 'message_type' in m for m in msgs[:3]),
+          json.dumps(msgs[:1])[:100])
+
+
+scenario_new_endpoints_orig_order = None
+
+
 def main():
     print(f'Testing against {BASE}\n' + '=' * 60)
     scenario_health()
@@ -451,6 +559,7 @@ def main():
     scenario_splash_and_prepare()
     scenario_blocked_account()
     scenario_chat_hub()
+    scenario_new_endpoints()
     print('=' * 60)
     print(f'PASSED: {len(PASS)}  FAILED: {len(FAIL)}')
     if FAIL:

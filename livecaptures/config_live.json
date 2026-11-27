@@ -1,0 +1,42 @@
+{
+    "status": true,
+    "data": {
+        "files": {
+            "Splash/FC-SplashBackground.png": "ABB49ACCA3ED8BF24BD4C9573ABAEF29",
+            "Home/FC-home-bg-winter.png": "DD9AA1AA909993A7D479611E5CF28C6B",
+            "Home/fc-home-bg-norouz.png": "9E5FBBD7C968A6C47035F4AC01D7370E",
+            "Home/FC-home-bg.png": "3851BA63F673F9EDF4B84E4241327A7C",
+            "Assets-SD/Shop/bundle_2.png": "8D800C4229B2C4F5F89BA20C15703138",
+            "Assets-SD/Shop/bundle_3.png": "8D800C4229B2C4F5F89BA20C15703138",
+            "Assets-SD/Shop/bundle_14.png": "8D800C4229B2C4F5F89BA20C15703138",
+            "Assets-SD/Shop/bundle_15.png": "096F56406F6E3A1B7CC74C6DA04C434E",
+            "Assets-SD/Shop/bundle_22.png": "8D800C4229B2C4F5F89BA20C15703138",
+            "Assets-SD/Shop/bundle_10.png": "8D800C4229B2C4F5F89BA20C15713138",
+            "Assets-SD/Shop/bundle_11.png": "8D800C4229B2C4F5F89BA20C15713138",
+            "Assets-SD/Shop/bundle_11_image_card_pack.png": "8D800C4229B2C4F5F89BA20C15713138",
+             "Assets-SD/Shop/bundle_32.png": "AD9747693C435EB4ECDA4438A8D1229D",
+            "Assets-SD/Shop/bundle_33.png": "AEAF960B9764FEEC96E0C4232CE23748",
+            "Assets-SD/Cards/BananaF lvl5.jpg": "74936E8E6CF73025B836354E74B9EE6C",
+            "Assets-SD/Cards/BananaF lvl6.jpg": "28E34C0773FFC887902A90685B934E92",
+            "Assets-SD/Cards/BananaF lvl7.jpg": "E1F90DC622B4DF4F62489FEBDBD2E9DE",
+            "Assets-SD/Cards/CornF lvl5.jpg": "22D9FB929E033C3B0834B343A91C0B34",
+            "Assets-SD/Cards/CornF lvl6.jpg": "F3A337503159B2EB24021BE2DB164510",
+            "Assets-SD/Cards/CornF lvl7.jpg": "8E1171E289470907E782913C16EE8E03",
+            "Assets-SD/Cards/KiwiF lvl5.jpg": "ABF13E33592F50C3C3B890509CC63C50",
+            "Assets-SD/Cards/KiwiF lvl6.jpg": "BD3743EFC167DF43C5814E43B2F89DF9",
+            "Assets-SD/Cards/KiwiF lvl7.jpg": "6DEF919A6C3AB0116D102C5BB17C52FB",
+            "Assets-SD/Cards/LemonF lvl5.jpg": "20A541DB640D934A7FD8A3391318186B",
+            "Assets-SD/Cards/LemonF lvl6.jpg": "49AE8E1B72B901F2A9924F5814D73EA5",
+            "Assets-SD/Cards/LemonF lvl7.jpg": "DE582902AD59991C9AF8B036BC1EEA90",
+            "Assets-SD/Cards/OrangeF lvl5.jpg": "DC4D3192364EE4782524C4C6CBC324D1",
+            "Assets-SD/Cards/OrangeF lvl6.jpg": "E0539BB5D3EBCB118AA7797AF6657B47",
+            "Assets-SD/Cards/OrangeF lvl7.jpg": "11D30CF98585CF24C7D46C0F22BE5E75",
+            "Assets-SD/Cards/PeachF lvl5.jpg": "38BFACD256554421D5F6EF5AA9739C04",
+            "Assets-SD/Cards/PeachF lvl6.jpg": "ECC45F34AA75C9FC2246E36B0BF36968",
+            "Assets-SD/Cards/PeachF lvl7.jpg": "727F2FC07B96425943A6D783EAC5A9D1",
+            "Assets-SD/Cards/PineappleF lvl5.jpg": "A8C664D223EF55A3234CD644B16C11B3",
+            "Assets-SD/Cards/PineappleF lvl6.jpg": "EBEE459B9277270AC63CA41B9076E1AE",
+            "Assets-SD/Cards/PineappleF lvl7.jpg": "B51A14005D4E5623CA125E239D0DC30E"
+        }
+    }
+}
