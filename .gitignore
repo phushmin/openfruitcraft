@@ -40,3 +40,5 @@ admin/*.log
 t_*.png
 *.png.idsig
 !extracted/**
+server/keepalive.log
+server/*.log
