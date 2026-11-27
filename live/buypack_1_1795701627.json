@@ -1,0 +1,23 @@
+{
+ "status": true,
+ "data": {
+  "cards": [
+   {
+    "id": 696033,
+    "last_used_at": 0,
+    "power": 23,
+    "base_card_id": 254,
+    "player_id": 33877
+   },
+   {
+    "id": 696034,
+    "last_used_at": 0,
+    "power": 19,
+    "base_card_id": 240,
+    "player_id": 33877
+   }
+  ],
+  "gold": 2440,
+  "nectar": 180
+ }
+}

@@ -1,0 +1,772 @@
+{
+ "ranking/league": {
+  "status": false,
+  "data": {
+   "code": 168,
+   "arguments": []
+  }
+ },
+ "ranking/global": {
+  "status": true,
+  "data": {
+   "top_players": [
+    {
+     "id": 2775,
+     "name": "ArMaN",
+     "rank": 1,
+     "xp": 5376292,
+     "level": 283,
+     "tribe_id": 75,
+     "tribe_name": "♔DaRkSiDe♔",
+     "avatar_id": 0
+    },
+    {
+     "id": 3179,
+     "name": " ho3ein ",
+     "rank": 2,
+     "xp": 3815129,
+     "level": 249,
+     "tribe_id": 874,
+     "tribe_name": "lord of war‌",
+     "avatar_id": 103
+    },
+    {
+     "id": 14045,
+     "name": "ToXiC GirL",
+     "rank": 3,
+     "xp": 3668653,
+     "level": 245,
+     "tribe_id": 75,
+     "tribe_name": "♔DaRkSiDe♔",
+     "avatar_id": 0
+    },
+    {
+     "id": 1754,
+     "name": "«*★ℳЯ_ცƗЯⓄ¤み★*»",
+     "rank": 4,
+     "xp": 2840879,
+     "level": 223,
+     "tribe_id": 75,
+     "tribe_name": "♔DaRkSiDe♔",
+     "avatar_id": 0
+    },
+    {
+     "id": 1348,
+     "name": "♣MONTAZER♣",
+     "rank": 5,
+     "xp": 2554147,
+     "level": 215,
+     "tribe_id": 426,
+     "tribe_name": "♜SARDAR♜",
+     "avatar_id": 0
+    },
+    {
+     "id": 2089,
+     "name": "titantifos",
+     "rank": 6,
+     "xp": 2550561,
+     "level": 215,
+     "tribe_id": 801,
+     "tribe_name": "kashan 2024",
+     "avatar_id": 0
+    },
+    {
+     "id": 5875,
+     "name": "Ghooye Khaste",
+     "rank": 7,
+     "xp": 2505628,
+     "level": 213,
+     "tribe_id": 402,
+     "tribe_name": "*hell*",
+     "avatar_id": 0
+    },
+    {
+     "id": 1681,
+     "name": "loooo",
+     "rank": 8,
+     "xp": 2073691,
+     "level": 199,
+     "tribe_id": 36,
+     "tribe_name": "Etehad",
+     "avatar_id": 0
+    },
+    {
+     "id": 89,
+     "name": "Killer",
+     "rank": 9,
+     "xp": 1778504,
+     "level": 188,
+     "tribe_id": 806,
+     "tribe_name": "Ninja",
+     "avatar_id": 0
+    },
+    {
+     "id": 15019,
+     "name": "ცoც ოarℓεყ",
+     "rank": 10,
+     "xp": 1726112,
+     "level": 186,
+     "tribe_id": 529,
+     "tribe_name": "*خسته زمونه*",
+     "avatar_id": 0
+    },
+    {
+     "id": 27218,
+     "name": "ninja01",
+     "rank": 11,
+     "xp": 1622709,
+     "level": 182,
+     "tribe_id": 803,
+     "tribe_name": "ninja...",
+     "avatar_id": 0
+    },
+    {
+     "id": 32428,
+     "name": "iliaa",
+     "rank": 12,
+     "xp": 1570314,
+     "level": 179,
+     "tribe_id": 874,
+     "tribe_name": "lord of war‌",
+     "avatar_id": 106
+    },
+    {
+     "id": 12469,
+     "name": "javad007",
+     "rank": 13,
+     "xp": 1569274,
+     "level": 179,
+     "tribe_id": 211,
+     "tribe_name": "((کیمیا))",
+     "avatar_id": 0
+    },
+    {
+     "id": 21,
+     "name": "『ᴍᴅɪᴏ』",
+     "rank": 14,
+     "xp": 1522194,
+     "level": 177,
+     "tribe_id": 0,
+     "tribe_name": null,
+     "avatar_id": 0
+    },
+    {
+     "id": 2442,
+     "name": "☆♢♧●mohamad●♤♡☆",
+     "rank": 15,
+     "xp": 1363274,
+     "level": 170,
+     "tribe_id": 75,
+     "tribe_name": "♔DaRkSiDe♔",
+     "avatar_id": 0
+    },
+    {
+     "id": 2445,
+     "name": "¤RaZoR¤",
+     "rank": 16,
+     "xp": 1322214,
+     "level": 168,
+     "tribe_id": 493,
+     "tribe_name": "-IR-",
+     "avatar_id": 0
+    },
+    {
+     "id": 9919,
+     "name": " \" M.H \"",
+     "rank": 17,
+     "xp": 1283381,
+     "level": 167,
+     "tribe_id": 211,
+     "tribe_name": "((کیمیا))",
+     "avatar_id": 0
+    },
+    {
+     "id": 1426,
+     "name": "scary ghost",
+     "rank": 18,
+     "xp": 1283164,
+     "level": 166,
+     "tribe_id": 128,
+     "tribe_name": "PoWeR MoD",
+     "avatar_id": 0
+    },
+    {
+     "id": 8430,
+     "name": "☆RAHA☆",
+     "rank": 19,
+     "xp": 1266622,
+     "level": 166,
+     "tribe_id": 0,
+     "tribe_name": null,
+     "avatar_id": 0
+    },
+    {
+     "id": 3173,
+     "name": "✠αℳɪⓝ-α℘ℳ✠",
+     "rank": 20,
+     "xp": 1205376,
+     "level": 163,
+     "tribe_id": 75,
+     "tribe_name": "♔DaRkSiDe♔",
+     "avatar_id": 0
+    },
+    {
+     "id": 9912,
+     "name": "ѧʟí",
+     "rank": 21,
+     "xp": 1196080,
+     "level": 162,
+     "tribe_id": 366,
+     "tribe_name": "sib🍎",
+     "avatar_id": 0
+    },
+    {
+     "id": 4325,
+     "name": "Amir.A",
+     "rank": 22,
+     "xp": 1167926,
+     "level": 161,
+     "tribe_id": 36,
+     "tribe_name": "Etehad",
+     "avatar_id": 0
+    },
+    {
+     "id": 1667,
+     "name": "farzam.mvk",
+     "rank": 23,
+     "xp": 1101982,
+     "level": 157,
+     "tribe_id": 36,
+     "tribe_name": "Etehad",
+     "avatar_id": 0
+    }
+   ],
+   "near_players": [
+    {
+     "id": 7023,
+     "name": "NEWBIE1084991",
+     "rank": 23090,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -173,
+     "tribe_name": "tribe1543472372",
+     "avatar_id": 0
+    },
+    {
+     "id": 6451,
+     "name": "NEWBIE2513022",
+     "rank": 23091,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -158,
+     "tribe_name": "tribe1543411810",
+     "avatar_id": 0
+    },
+    {
+     "id": 5462,
+     "name": "NEWBIE3032256",
+     "rank": 23092,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -135,
+     "tribe_name": "tribe1543339514",
+     "avatar_id": 0
+    },
+    {
+     "id": 49,
+     "name": "NEWBIE1432531",
+     "rank": 23093,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -2,
+     "tribe_name": "tribe1538401086",
+     "avatar_id": 0
+    },
+    {
+     "id": 4580,
+     "name": "NEWBIE3362223",
+     "rank": 23094,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -113,
+     "tribe_name": "tribe1543257610",
+     "avatar_id": 0
+    },
+    {
+     "id": 435,
+     "name": "NEWBIE3574563",
+     "rank": 23095,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -10,
+     "tribe_name": "tribe1542970732",
+     "avatar_id": 0
+    },
+    {
+     "id": 423,
+     "name": "NEWBIE1013371",
+     "rank": 23096,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -10,
+     "tribe_name": "tribe1542970732",
+     "avatar_id": 0
+    },
+    {
+     "id": 3469,
+     "name": "NEWBIE1264002",
+     "rank": 23097,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -83,
+     "tribe_name": "tribe1543201064",
+     "avatar_id": 0
+    },
+    {
+     "id": 3463,
+     "name": "NEWBIE2731019",
+     "rank": 23098,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -83,
+     "tribe_name": "tribe1543201064",
+     "avatar_id": 0
+    },
+    {
+     "id": 34,
+     "name": "NEWBIE1094201",
+     "rank": 23099,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -1,
+     "tribe_name": "tribe1535378302",
+     "avatar_id": 0
+    },
+    {
+     "id": 33878,
+     "name": "NEWBIE-FCHCQWSJ",
+     "rank": 23100,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -986,
+     "tribe_name": "tribe1795641676",
+     "avatar_id": 0
+    },
+    {
+     "id": 33877,
+     "name": "NEWBIE-FUAWZFEA",
+     "rank": 23101,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -986,
+     "tribe_name": "tribe1795641676",
+     "avatar_id": 0
+    },
+    {
+     "id": 33856,
+     "name": "NEWBIE-CYTXGVHQ",
+     "rank": 23102,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -985,
+     "tribe_name": "tribe1794666357",
+     "avatar_id": 0
+    },
+    {
+     "id": 33815,
+     "name": "NEWBIE-AFMVUDJV",
+     "rank": 23103,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -984,
+     "tribe_name": "tribe1794109515",
+     "avatar_id": 0
+    },
+    {
+     "id": 33795,
+     "name": "NEWBIE-KTDZETQV",
+     "rank": 23104,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -984,
+     "tribe_name": "tribe1794109515",
+     "avatar_id": 0
+    },
+    {
+     "id": 33791,
+     "name": "NEWBIE-GQUEGIXU",
+     "rank": 23105,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -984,
+     "tribe_name": "tribe1794109515",
+     "avatar_id": 0
+    },
+    {
+     "id": 33787,
+     "name": "NEWBIE-UUCJLQHS",
+     "rank": 23106,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -984,
+     "tribe_name": "tribe1794109515",
+     "avatar_id": 0
+    },
+    {
+     "id": 33779,
+     "name": "NEWBIE-MRULUJNN",
+     "rank": 23107,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -983,
+     "tribe_name": "tribe1793112970",
+     "avatar_id": 0
+    },
+    {
+     "id": 33750,
+     "name": "NEWBIE-RQOENNAH",
+     "rank": 23108,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -983,
+     "tribe_name": "tribe1793112970",
+     "avatar_id": 0
+    },
+    {
+     "id": 33738,
+     "name": "NEWBIE-UNCKUADN",
+     "rank": 23109,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -983,
+     "tribe_name": "tribe1793112970",
+     "avatar_id": 0
+    },
+    {
+     "id": 33735,
+     "name": "NEWBIE-JBAMGBYL",
+     "rank": 23110,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -983,
+     "tribe_name": "tribe1793112970",
+     "avatar_id": 0
+    },
+    {
+     "id": 33723,
+     "name": "NEWBIE-JNEPLXIU",
+     "rank": 23111,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -982,
+     "tribe_name": "tribe1792159502",
+     "avatar_id": 0
+    },
+    {
+     "id": 33692,
+     "name": "NEWBIE-GRSYWHRD",
+     "rank": 23112,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -982,
+     "tribe_name": "tribe1792159502",
+     "avatar_id": 0
+    },
+    {
+     "id": 33688,
+     "name": "NEWBIE-ZDCIMZXV",
+     "rank": 23113,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -980,
+     "tribe_name": "tribe1789979543",
+     "avatar_id": 0
+    },
+    {
+     "id": 33663,
+     "name": "NEWBIE-QVHEPVCI",
+     "rank": 23114,
+     "xp": 1,
+     "level": 1,
+     "tribe_id": -981,
+     "tribe_name": "tribe1791036957",
+     "avatar_id": 0
+    }
+   ],
+   "rank": 23101
+  }
+ },
+ "ranking/tribe": {
+  "status": true,
+  "data": {
+   "top_tribes": [
+    {
+     "id": 75,
+     "name": "♔DaRkSiDe♔",
+     "description": "این تویی که انتخاب میکنی مسیرتو در تاریکی‌و‌ روشنایی\nکردار نیک، پندار نیک، فعالیت نیک\nحداقل سطح ورودی سطح  +40",
+     "score": 20468211,
+     "rank": 1,
+     "member_count": 60,
+     "weekly_score": 2304,
+     "weekly_rank": 17
+    },
+    {
+     "id": 874,
+     "name": "lord of war‌",
+     "description": ":/",
+     "score": 8717834,
+     "rank": 2,
+     "member_count": 60,
+     "weekly_score": 11393,
+     "weekly_rank": 3
+    },
+    {
+     "id": 36,
+     "name": "Etehad",
+     "description": "Khosh",
+     "score": 6748313,
+     "rank": 3,
+     "member_count": 60,
+     "weekly_score": 2027,
+     "weekly_rank": 20
+    },
+    {
+     "id": 717,
+     "name": "☀️ Shia ☀️",
+     "description": "Welcome to your clan ☺️\nPlease don't swear or you will be ban",
+     "score": 5015671,
+     "rank": 4,
+     "member_count": 15,
+     "weekly_score": 210,
+     "weekly_rank": 334
+    },
+    {
+     "id": 402,
+     "name": "*hell*",
+     "description": "مابهترینیم این طبیعته ماس کاملا فعال فعالاو مشتیاش بیان\n",
+     "score": 3492066,
+     "rank": 5,
+     "member_count": 25,
+     "weekly_score": 1771,
+     "weekly_rank": 14
+    },
+    {
+     "id": 211,
+     "name": "((کیمیا))",
+     "description": "حداقل قدرت لازم 15کا هست.لول مهم نیست",
+     "score": 3174245,
+     "rank": 6,
+     "member_count": 35,
+     "weekly_score": 1349,
+     "weekly_rank": 22
+    },
+    {
+     "id": 426,
+     "name": "♜SARDAR♜",
+     "description": "‌ارتش تک نفره",
+     "score": 2663410,
+     "rank": 7,
+     "member_count": 15,
+     "weekly_score": 512,
+     "weekly_rank": 113
+    },
+    {
+     "id": 801,
+     "name": "kashan 2024",
+     "description": "welcome kashan city\nweldone ",
+     "score": 2589294,
+     "rank": 8,
+     "member_count": 5,
+     "weekly_score": 746,
+     "weekly_rank": 76
+    },
+    {
+     "id": 806,
+     "name": "Ninja",
+     "description": "Telegram ID: rezatornadoo",
+     "score": 2407822,
+     "rank": 9,
+     "member_count": 60,
+     "weekly_score": 3995,
+     "weekly_rank": 10
+    },
+    {
+     "id": 215,
+     "name": "lord‌ of war.",
+     "description": "@alfa_mr",
+     "score": 2114286,
+     "rank": 10,
+     "member_count": 60,
+     "weekly_score": 2044,
+     "weekly_rank": 19
+    },
+    {
+     "id": 493,
+     "name": "-IR-",
+     "description": "ورودی لول بالای ۲۰\n\n",
+     "score": 1963421,
+     "rank": 11,
+     "member_count": 50,
+     "weekly_score": 894,
+     "weekly_rank": 54
+    },
+    {
+     "id": 529,
+     "name": "*خسته زمونه*",
+     "description": "سلام دوستان این قبیله درحال قوی شدنه امروز ۱۳۹۹،۲،۵ تاریخ",
+     "score": 1768991,
+     "rank": 12,
+     "member_count": 25,
+     "weekly_score": 789,
+     "weekly_rank": 69
+    },
+    {
+     "id": 803,
+     "name": "ninja...",
+     "description": "word ",
+     "score": 1740265,
+     "rank": 13,
+     "member_count": 13,
+     "weekly_score": 5927,
+     "weekly_rank": 5
+    },
+    {
+     "id": 355,
+     "name": "*همای سعادت*",
+     "description": "@yaserkhan_fp\nمیخوای بری نیا(:\nافتتاح ١٣٩٧/٩/٢۴",
+     "score": 1614753,
+     "rank": 14,
+     "member_count": 40,
+     "weekly_score": 700,
+     "weekly_rank": 43
+    },
+    {
+     "id": 128,
+     "name": "PoWeR MoD",
+     "description": "Join The We Clan\n",
+     "score": 1533873,
+     "rank": 15,
+     "member_count": 40,
+     "weekly_score": 4415,
+     "weekly_rank": 5
+    },
+    {
+     "id": 366,
+     "name": "sib🍎",
+     "description": "فعال و مودب بیاد",
+     "score": 1216133,
+     "rank": 16,
+     "member_count": 40,
+     "weekly_score": 742,
+     "weekly_rank": 75
+    },
+    {
+     "id": 867,
+     "name": "بهشت کوچک",
+     "description": "بفرما ",
+     "score": 940383,
+     "rank": 17,
+     "member_count": 44,
+     "weekly_score": 2025,
+     "weekly_rank": 22
+    },
+    {
+     "id": 807,
+     "name": "kosmos",
+     "description": "‌",
+     "score": 821205,
+     "rank": 18,
+     "member_count": 5,
+     "weekly_score": 36275,
+     "weekly_rank": 1
+    },
+    {
+     "id": 54,
+     "name": "♚Mr_Khas♚",
+     "description": "همیشششه پایدار Mr_khas\nقدرت ورودی 10 کا \nسطح ۱۵ به بالا",
+     "score": 818068,
+     "rank": 19,
+     "member_count": 40,
+     "weekly_score": 2089,
+     "weekly_rank": 20
+    },
+    {
+     "id": 454,
+     "name": "baby",
+     "description": "m\n",
+     "score": 686437,
+     "rank": 20,
+     "member_count": 15,
+     "weekly_score": 267,
+     "weekly_rank": 294
+    },
+    {
+     "id": 50,
+     "name": "جنگجویان اژدها",
+     "description": "shet\n",
+     "score": 639047,
+     "rank": 21,
+     "member_count": 30,
+     "weekly_score": 840,
+     "weekly_rank": 48
+    },
+    {
+     "id": 500,
+     "name": "blackstorm",
+     "description": "a",
+     "score": 617605,
+     "rank": 22,
+     "member_count": 15,
+     "weekly_score": 6002,
+     "weekly_rank": 4
+    },
+    {
+     "id": 26,
+     "name": "اتحاد دختر و پسر",
+     "description": "فعلا تعطیل ...",
+     "score": 606416,
+     "rank": 23,
+     "member_count": 55,
+     "weekly_score": 2025,
+     "weekly_rank": 13
+    },
+    {
+     "id": 790,
+     "name": "IRAN",
+     "description": "این کلن فعال می باشد تاریخ 1402.06.22",
+     "score": 602789,
+     "rank": 24,
+     "member_count": 25,
+     "weekly_score": 562,
+     "weekly_rank": 121
+    }
+   ],
+   "near_tribes": [],
+   "tribe_rank": 849
+  }
+ },
+ "tribe/recommended": {
+  "status": true,
+  "data": {
+   "tribes": [
+    {
+     "id": 973,
+     "name": "bingbong",
+     "description": "here for the nostalgia",
+     "score": 42557,
+     "rank": 67,
+     "gold": 22616,
+     "member_count": 17,
+     "defense_building_level": 1,
+     "offense_building_level": 6,
+     "cooldown_building_level": 0,
+     "mainhall_building_level": 2,
+     "donates_number": 0,
+     "status": 1,
+     "weekly_score": 838,
+     "weekly_rank": 63
+    }
+   ]
+  }
+ }
+}

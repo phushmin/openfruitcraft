@@ -1,0 +1,47 @@
+{
+ "status": true,
+ "data": [
+  {
+   "id": 15844,
+   "base_card_id": 157,
+   "power": 40,
+   "card_id": 664511,
+   "bid_count": 1,
+   "max_bid": 240,
+   "max_bidder_id": 10,
+   "max_bidder_name": "Lizabeth93",
+   "owner_name": "Luxjewk",
+   "owner_id": 32915,
+   "created_at": 1779434029,
+   "activity_status": 1
+  },
+  {
+   "id": 16067,
+   "base_card_id": 157,
+   "power": 40,
+   "card_id": 695481,
+   "bid_count": 1,
+   "max_bid": 240,
+   "max_bidder_id": 10,
+   "max_bidder_name": "Lamonica95",
+   "owner_name": "miyo",
+   "owner_id": 33865,
+   "created_at": 1795556614,
+   "activity_status": 1
+  },
+  {
+   "id": 15309,
+   "base_card_id": 157,
+   "power": 40,
+   "card_id": 615189,
+   "bid_count": 1,
+   "max_bid": 240,
+   "max_bidder_id": 10,
+   "max_bidder_name": "Neida90",
+   "owner_name": "NEWBIE-TMQWFNGU",
+   "owner_id": 29290,
+   "created_at": 1759789890,
+   "activity_status": 1
+  }
+ ]
+}

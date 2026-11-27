@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Card Database — Fruitcraft Admin{% endblock %}
+{% block content %}
+<h1>Card Database <span class="muted">({{ total }} shown / {{ all_count }} total)</span></h1>
+
+<form class="toolbar" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search card name / image">
+  <select name="rarity">
+    <option value="">All rarities</option>
+    {% for r in rarities %}
+    <option value="{{ r }}" {{ 'selected' if rarity == r|string }}>Rarity {{ r }}</option>
+    {% endfor %}
+  </select>
+  <select name="fruit">
+    <option value="">All fruits</option>
+    {% for f in fruit_list %}
+    <option value="{{ f.id }}" {{ 'selected' if fruit == f.id|string }}>{{ f.name }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-green" type="submit">Filter</button>
+  <a class="btn" href="{{ url_for('cards_db') }}">Reset</a>
+</form>
+
+<div class="card-grid db-grid">
+  {% for c in items %}
+  <div class="card-tile">
+    <img loading="lazy" src="{{ url_for('card_image', base_card_id=c.id) }}" alt="{{ c.name }}">
+    <div class="card-name">{{ c.name }}</div>
+    <div class="card-meta">
+      <span class="badge" style="background:{{ rarity_color(c.rarity) }}">R{{ c.rarity }}</span>
+      <span class="muted small">{{ fruit_name(c.fruitId) }}</span>
+    </div>
+    <div class="card-cd">⚡ {{ c.power }} &middot; CD {{ c.cooldown }}s</div>
+    <div class="card-cd muted small">id {{ c.id }} &middot; limit {{ c.powerLimit }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+{% include '_pager.html' %}
+{% endblock %}

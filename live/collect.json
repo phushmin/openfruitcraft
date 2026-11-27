@@ -1,0 +1,12 @@
+{
+ "status": true,
+ "data": {
+  "collected_gold": 0,
+  "player_gold": 2232,
+  "gold_collection_allowed": true,
+  "gold_collection_allowed_at": 1795753619,
+  "gold_collection_extraction": 0,
+  "last_gold_collect_at": 1795710419,
+  "needs_captcha": false
+ }
+}

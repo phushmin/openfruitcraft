@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Constants — Fruitcraft Admin{% endblock %}
+{% block content %}
+<h1>constants.json</h1>
+<p class="muted">Edits apply to the live game data file <code>server/data/constants.json</code>.
+  A backup is written to <code>constants.json.bak</code> before every save.
+  Invalid JSON is rejected and nothing is written.</p>
+<form method="post">
+  <textarea name="content" class="json-editor" spellcheck="false">{{ content }}</textarea>
+  <div class="toolbar">
+    <button class="btn btn-green" type="submit">Validate &amp; Save</button>
+    <a class="btn" href="{{ url_for('constants_editor') }}">Reload</a>
+  </div>
+</form>
+{% endblock %}

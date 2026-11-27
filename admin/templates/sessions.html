@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Sessions — Fruitcraft Admin{% endblock %}
+{% block content %}
+<h1>Sessions <span class="muted">(latest 200)</span></h1>
+<table class="data">
+  <tr><th>Cookie</th><th>Player</th><th>Created</th><th>Age</th><th>Status</th><th></th></tr>
+  {% for s in rows %}
+  <tr>
+    <td><code>{{ s.cookie[:20] }}…</code></td>
+    <td>
+      {% if s.player_id %}<a href="{{ url_for('player_detail', pid=s.player_id) }}">{{ s.player_name or '#' ~ s.player_id }}</a>
+      {% else %}<span class="muted">orphaned</span>{% endif %}
+    </td>
+    <td>{{ s.created_at | ts }}</td>
+    <td>{{ s.created_at | ago }}</td>
+    <td>{% if s.blocked %}<span class="badge badge-blocked">blocked player</span>
+        {% else %}<span class="badge badge-ok">valid</span>{% endif %}</td>
+    <td>
+      <form method="post" action="{{ url_for('sessions_revoke') }}">
+        <input type="hidden" name="cookie" value="{{ s.cookie }}">
+        <button class="btn btn-tiny btn-red">Revoke</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

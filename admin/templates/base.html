@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Fruitcraft Admin{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="{{ url_for('game_assets', relpath='Assets-SD/General/FruitcraftLogo.png') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('dashboard') }}">
+    <img src="{{ url_for('game_assets', relpath='Assets-SD/General/FruitcraftLogo@2x.png') }}" alt="logo">
+    <span>Admin Panel</span>
+  </a>
+  <nav>
+    {% for endpoint, label in [
+      ('dashboard', 'Dashboard'), ('players', 'Players'), ('tribes', 'Tribes'),
+      ('sessions_list', 'Sessions'), ('gifts', 'Gift Codes'), ('battles', 'Battles'),
+      ('auction', 'Auction'), ('cards_db', 'Card DB'), ('constants_editor', 'Constants')] %}
+      <a href="{{ url_for(endpoint) }}" class="{{ 'active' if request.endpoint == endpoint }}">{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+</header>
+
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flashes">
+        {% for cat, msg in messages %}
+          <div class="flash flash-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer>Fruitcraft private server admin &middot; reads/writes server/fruitcraft.db directly</footer>
+<script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>

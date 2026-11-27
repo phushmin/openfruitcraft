@@ -1,0 +1,110 @@
+{
+ "status": true,
+ "data": {
+  "outcome": false,
+  "won_by_chance": false,
+  "gold": 1992,
+  "gold_added": -498,
+  "league_bonus": 0,
+  "levelup_gold_added": 0,
+  "level": 4,
+  "xp": 37,
+  "xp_added": 0,
+  "rank": 11485,
+  "tribe_rank": 844,
+  "attack_cards": [
+   {
+    "id": 696036,
+    "last_used_at": 1795709261,
+    "power": 69,
+    "base_card_id": 283,
+    "player_id": 33877
+   },
+   {
+    "id": 696035,
+    "last_used_at": 1795709261,
+    "power": 68,
+    "base_card_id": 157,
+    "player_id": 33877
+   },
+   {
+    "id": 695941,
+    "last_used_at": 1795709261,
+    "power": 40,
+    "base_card_id": 157,
+    "player_id": 33877
+   },
+   {
+    "id": 695942,
+    "last_used_at": 1795709261,
+    "power": 40,
+    "base_card_id": 261,
+    "player_id": 33877
+   },
+   {
+    "id": 696055,
+    "last_used_at": 1795709261,
+    "power": 25,
+    "base_card_id": 107,
+    "player_id": 33877
+   }
+  ],
+  "opponent_cards": [
+   {
+    "id": 22142,
+    "last_used_at": 1543430357,
+    "power": 89,
+    "base_card_id": 185,
+    "player_id": 373
+   },
+   {
+    "id": 22141,
+    "last_used_at": 1543430357,
+    "power": 75,
+    "base_card_id": 276,
+    "player_id": 373
+   },
+   {
+    "id": 128136,
+    "last_used_at": 0,
+    "power": 68,
+    "base_card_id": 213,
+    "player_id": 373
+   },
+   {
+    "id": 128137,
+    "last_used_at": 0,
+    "power": 61,
+    "base_card_id": 115,
+    "player_id": 373
+   }
+  ],
+  "tribe_gold": 2592,
+  "gift_card": null,
+  "attack_power": 242,
+  "def_power": 293,
+  "q": 12,
+  "total_battles": 2,
+  "needs_captcha": false,
+  "league_rank": 0,
+  "league_id": 0,
+  "weekly_score": 0,
+  "score_added": 0,
+  "won_battle_num": 0,
+  "lost_battle_num": 1,
+  "attack_bonus_power": 0,
+  "def_bonus_power": 0,
+  "tutorial_required_cards": null,
+  "attacker_combo_info": [],
+  "defender_combo_info": [],
+  "potion_number": 3,
+  "nectar": 180,
+  "gift_potion": 0,
+  "gift_nectar": 0,
+  "available_combo_id_set": null,
+  "purchase_deposits_to_bank": null,
+  "attacker_hero_benefits_info": [],
+  "defender_hero_benefits_info": [],
+  "can_see_ads": false
+ }
+}

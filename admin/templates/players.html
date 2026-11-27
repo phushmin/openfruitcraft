@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Players — Fruitcraft Admin{% endblock %}
+{% block content %}
+<h1>Players <span class="muted">({{ total }})</span></h1>
+
+<form class="toolbar" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search name / udid / restore_key / id">
+  <button class="btn btn-green" type="submit">Search</button>
+  {% if q %}<a class="btn" href="{{ url_for('players') }}">Clear</a>{% endif %}
+</form>
+
+<details class="panel">
+  <summary>Create player</summary>
+  <form method="post" action="{{ url_for('players_create') }}" class="inline-form">
+    <label>Name <input name="name" required></label>
+    <label>UDID (optional) <input name="udid"></label>
+    <button class="btn btn-green" type="submit">Create</button>
+  </form>
+</details>
+
+<table class="data">
+  <tr>
+    <th>ID</th><th></th><th>Name</th><th>Level</th><th>XP</th><th>Gold</th><th>Nectar</th>
+    <th>Cards</th><th>Tribe</th><th>Weekly</th><th>Last login</th><th>Status</th><th>Actions</th>
+  </tr>
+  {% for p in rows %}
+  <tr class="{{ 'row-blocked' if p.blocked }}">
+    <td>{{ p.id }}</td>
+    <td><img class="avatar" src="{{ url_for('avatar_image', avatar_id=p.avatar_id) }}" alt=""></td>
+    <td><a href="{{ url_for('player_detail', pid=p.id) }}">{{ p.name }}</a></td>
+    <td>{{ p.level }}</td>
+    <td>{{ p.xp }}</td>
+    <td>{{ p.gold }}</td>
+    <td>{{ p.nectar }}</td>
+    <td>{{ p.card_count }}</td>
+    <td>{{ p.tribe_name or '—' }}</td>
+    <td>{{ p.weekly_score }}</td>
+    <td>{{ p.last_login | ago }}</td>
+    <td>{% if p.blocked %}<span class="badge badge-blocked">blocked</span>
+        {% else %}<span class="badge badge-ok">active</span>{% endif %}</td>
+    <td class="actions">
+      <form method="post" action="{{ url_for('player_toggle_block', pid=p.id) }}">
+        <button class="btn btn-small {{ 'btn-orange' if not p.blocked else 'btn-green' }}">
+          {{ 'Block' if not p.blocked else 'Unblock' }}</button>
+      </form>
+      <form method="post" action="{{ url_for('players_delete', pid=p.id) }}"
+            onsubmit="return confirm('Delete player {{ p.name }} and all their cards/sessions?')">
+        <button class="btn btn-small btn-red">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% if pages > 1 %}
+<div class="pager">
+  {% for pg in range(1, pages + 1) %}
+    {% if pg == page %}<span class="cur">{{ pg }}</span>
+    {% else %}<a href="{{ page_url(pg) }}">{{ pg }}</a>{% endif %}
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

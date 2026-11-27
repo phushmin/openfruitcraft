@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Auction — Fruitcraft Admin{% endblock %}
+{% block content %}
+<h1>Auction <span class="muted">— read-only</span></h1>
+<table class="data">
+  <tr><th>#</th><th>Card</th><th>Seller</th><th>Min price</th><th>Buy now</th>
+      <th>Current bid</th><th>Status</th><th>Ends</th></tr>
+  {% for a in rows %}
+  {% set cd = card_def(a.base_card_id) %}
+  <tr>
+    <td>{{ a.id }}</td>
+    <td class="auction-card">
+      <img src="{{ url_for('card_image', base_card_id=a.base_card_id) }}" alt="">
+      <span>{{ cd.name or ('Card ' ~ a.base_card_id) }}{% if a.card_power %} (⚡{{ a.card_power }}){% endif %}</span>
+    </td>
+    <td>{% if a.seller_id %}<a href="{{ url_for('player_detail', pid=a.seller_id) }}">{{ a.seller_name or '#' ~ a.seller_id }}</a>{% else %}—{% endif %}</td>
+    <td>{{ a.min_price }}</td>
+    <td>{{ a.buy_now_price }}</td>
+    <td>{{ a.current_bid }}</td>
+    <td><span class="badge badge-{{ 'ok' if a.status == 'open' else 'mutedb' }}">{{ a.status }}</span></td>
+    <td>{{ a.ends_at | ts }}</td>
+  </tr>
+  {% endfor %}
+  {% if not rows %}<tr><td colspan="8" class="muted">No auction listings.</td></tr>{% endif %}
+</table>
+{% endblock %}

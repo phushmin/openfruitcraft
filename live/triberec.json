@@ -1,0 +1,24 @@
+{
+ "status": true,
+ "data": {
+  "tribes": [
+   {
+    "id": 973,
+    "name": "bingbong",
+    "description": "here for the nostalgia",
+    "score": 42575,
+    "rank": 67,
+    "gold": 22700,
+    "member_count": 17,
+    "defense_building_level": 1,
+    "offense_building_level": 6,
+    "cooldown_building_level": 0,
+    "mainhall_building_level": 2,
+    "donates_number": 0,
+    "status": 1,
+    "weekly_score": 838,
+    "weekly_rank": 63
+   }
+  ]
+ }
+}

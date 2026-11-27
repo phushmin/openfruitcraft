@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Tribes — Fruitcraft Admin{% endblock %}
+{% block content %}
+<h1>Tribes <span class="muted">({{ rows | length }})</span></h1>
+
+{% for t in rows %}
+<section class="panel tribe-panel">
+  <div class="tribe-head">
+    <h2>{{ t.name }} <span class="muted">#{{ t.id }}</span></h2>
+    <p class="muted">
+      Chief: {{ t.chief_name or '(none)' }} &middot;
+      Members: {{ t.member_count }} &middot;
+      Gold: <b>{{ t.gold }}</b> &middot;
+      created {{ t.created_at | ts }}
+    </p>
+    <div class="actions">
+      <form method="post" action="{{ url_for('tribe_delete', tid=t.id) }}"
+            onsubmit="return confirm('Delete tribe {{ t.name }}? All members will be released.')">
+        <button class="btn btn-small btn-red">Delete tribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="edit-grid tribe-edit">
+    {% for field, label, typ in [
+      ('name', 'Name', 'text'), ('description', 'Description', 'text'), ('gold', 'Gold', 'int'),
+      ('status', 'Status (1=open)', 'int'), ('defense_level', 'Defense lvl', 'int'),
+      ('offense_level', 'Offense lvl', 'int'), ('cooldown_level', 'Cooldown lvl', 'int'),
+      ('evolution_level', 'Evolution lvl', 'int'), ('bank_level', 'Bank lvl', 'int')] %}
+      <form class="inline-edit" method="post" action="{{ url_for('tribe_set', tid=t.id) }}">
+        <input type="hidden" name="field" value="{{ field }}">
+        <span>{{ label }}</span>
+        <input name="value" value="{{ t[field] }}">
+        <button class="btn btn-tiny" type="submit">Save</button>
+      </form>
+    {% endfor %}
+  </div>
+
+  <h3>Members</h3>
+  <table class="data">
+    <tr><th>ID</th><th>Name</th><th>Level</th><th>Role</th><th></th></tr>
+    {% for m in members[t.id] %}
+    <tr>
+      <td>{{ m.id }}</td>
+      <td><a href="{{ url_for('player_detail', pid=m.id) }}">{{ m.name }}</a></td>
+      <td>{{ m.level }}</td>
+      <td>{{ m.tribe_role or 'member' }}{{ ' (chief)' if m.id == t.chief_id }}</td>
+      <td>
+        <form method="post" action="{{ url_for('tribe_kick', tid=t.id) }}">
+          <input type="hidden" name="player_id" value="{{ m.id }}">
+          <button class="btn btn-tiny btn-orange">Kick</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+    {% if not members[t.id] %}<tr><td colspan="5" class="muted">No members.</td></tr>{% endif %}
+  </table>
+</section>
+{% endfor %}
+{% if not rows %}<p class="muted">No tribes.</p>{% endif %}
+{% endblock %}

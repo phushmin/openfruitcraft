@@ -1,0 +1,65 @@
+{
+ "status": true,
+ "data": {
+  "outcome": true,
+  "boss_mode": false,
+  "gold": 2382,
+  "gold_added": 80,
+  "levelup_gold_added": 0,
+  "level": 4,
+  "xp": 41,
+  "xp_added": 2,
+  "rank": 10685,
+  "tribe_rank": 843,
+  "attack_cards": [
+   {
+    "id": 696036,
+    "last_used_at": 1795721843,
+    "power": 69,
+    "base_card_id": 283,
+    "player_id": 33877
+   },
+   {
+    "id": 696035,
+    "last_used_at": 1795721843,
+    "power": 68,
+    "base_card_id": 157,
+    "player_id": 33877
+   },
+   {
+    "id": 695942,
+    "last_used_at": 1795721843,
+    "power": 40,
+    "base_card_id": 261,
+    "player_id": 33877
+   },
+   {
+    "id": 696055,
+    "last_used_at": 1795721843,
+    "power": 25,
+    "base_card_id": 107,
+    "player_id": 33877
+   },
+   {
+    "id": 696039,
+    "last_used_at": 1795721843,
+    "power": 24,
+    "base_card_id": 149,
+    "player_id": 33877
+   }
+  ],
+  "tribe_gold": 2624,
+  "gift_card": null,
+  "q": 14,
+  "total_quests": 15,
+  "needs_captcha": false,
+  "league_id": 0,
+  "tutorial_required_cards": null,
+  "attacker_combo_info": [],
+  "potion_number": 3,
+  "nectar": 180,
+  "available_combo_id_set": null,
+  "purchase_deposits_to_bank": null,
+  "attacker_hero_benefits_info": []
+ }
+}

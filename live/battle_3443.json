@@ -1,0 +1,97 @@
+{
+ "status": true,
+ "data": {
+  "outcome": true,
+  "won_by_chance": false,
+  "gold": 2490,
+  "gold_added": 2000,
+  "levelup_gold_added": 0,
+  "level": 4,
+  "xp": 37,
+  "xp_added": 5,
+  "rank": 12106,
+  "tribe_rank": null,
+  "attack_cards": [
+   {
+    "id": 696036,
+    "last_used_at": 1795708537,
+    "power": 69,
+    "base_card_id": 283,
+    "player_id": 33877
+   },
+   {
+    "id": 696035,
+    "last_used_at": 1795708486,
+    "power": 68,
+    "base_card_id": 157,
+    "player_id": 33877
+   },
+   {
+    "id": 695941,
+    "last_used_at": 1795708486,
+    "power": 40,
+    "base_card_id": 157,
+    "player_id": 33877
+   },
+   {
+    "id": 695942,
+    "last_used_at": 1795708962,
+    "power": 40,
+    "base_card_id": 261,
+    "player_id": 33877
+   },
+   {
+    "id": 696055,
+    "last_used_at": 1795708962,
+    "power": 25,
+    "base_card_id": 107,
+    "player_id": 33877
+   }
+  ],
+  "opponent_cards": [
+   {
+    "id": 10,
+    "last_used_at": 0,
+    "power": 13,
+    "base_card_id": 114,
+    "player_id": null
+   },
+   {
+    "id": 11,
+    "last_used_at": 0,
+    "power": 8,
+    "base_card_id": 170,
+    "player_id": null
+   },
+   {
+    "id": 12,
+    "last_used_at": 0,
+    "power": 9,
+    "base_card_id": 107,
+    "player_id": null
+   },
+   {
+    "id": 13,
+    "last_used_at": 0,
+    "power": 6,
+    "base_card_id": 282,
+    "player_id": null
+   },
+   {
+    "id": 14,
+    "last_used_at": 0,
+    "power": 9,
+    "base_card_id": 100,
+    "player_id": null
+   }
+  ],
+  "tribe_gold": null,
+  "gift_card": null,
+  "attack_power": 0,
+  "def_power": 0,
+  "q": 12,
+  "total_battles": 1,
+  "needs_captcha": false,
+  "league_rank": 0
+ }
+}

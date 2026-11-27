@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Battles — Fruitcraft Admin{% endblock %}
+{% block content %}
+<h1>Battles <span class="muted">({{ total }}) — read-only</span></h1>
+<table class="data">
+  <tr><th>#</th><th>Attacker</th><th>Defender</th><th>Outcome</th><th>Gold delta</th><th>Time</th></tr>
+  {% for b in rows %}
+  <tr>
+    <td>{{ b.id }}</td>
+    <td>{% if b.attacker_id %}<a href="{{ url_for('player_detail', pid=b.attacker_id) }}">{{ b.aname or '#' ~ b.attacker_id }}</a>{% else %}—{% endif %}</td>
+    <td>{% if b.defender_id %}<a href="{{ url_for('player_detail', pid=b.defender_id) }}">{{ b.dname or '#' ~ b.defender_id }}</a>{% else %}—{% endif %}</td>
+    <td>{{ 'Win' if b.outcome else 'Loss' }}</td>
+    <td>{{ b.gold_delta }}</td>
+    <td>{{ b.created_at | ts }}</td>
+  </tr>
+  {% endfor %}
+  {% if not rows %}<tr><td colspan="6" class="muted">No battles.</td></tr>{% endif %}
+</table>
+{% include '_pager.html' %}
+{% endblock %}

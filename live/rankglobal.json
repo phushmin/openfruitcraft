@@ -1,0 +1,490 @@
+{
+ "status": true,
+ "data": {
+  "top_players": [
+   {
+    "id": 2775,
+    "name": "ArMaN",
+    "rank": 1,
+    "xp": 5376292,
+    "level": 283,
+    "tribe_id": 75,
+    "tribe_name": "♔DaRkSiDe♔",
+    "avatar_id": 0
+   },
+   {
+    "id": 3179,
+    "name": " ho3ein ",
+    "rank": 2,
+    "xp": 3815129,
+    "level": 249,
+    "tribe_id": 874,
+    "tribe_name": "lord of war‌",
+    "avatar_id": 103
+   },
+   {
+    "id": 14045,
+    "name": "ToXiC GirL",
+    "rank": 3,
+    "xp": 3668653,
+    "level": 245,
+    "tribe_id": 75,
+    "tribe_name": "♔DaRkSiDe♔",
+    "avatar_id": 0
+   },
+   {
+    "id": 1754,
+    "name": "«*★ℳЯ_ცƗЯⓄ¤み★*»",
+    "rank": 4,
+    "xp": 2840879,
+    "level": 223,
+    "tribe_id": 75,
+    "tribe_name": "♔DaRkSiDe♔",
+    "avatar_id": 0
+   },
+   {
+    "id": 1348,
+    "name": "♣MONTAZER♣",
+    "rank": 5,
+    "xp": 2554147,
+    "level": 215,
+    "tribe_id": 426,
+    "tribe_name": "♜SARDAR♜",
+    "avatar_id": 0
+   },
+   {
+    "id": 2089,
+    "name": "titantifos",
+    "rank": 6,
+    "xp": 2550561,
+    "level": 215,
+    "tribe_id": 801,
+    "tribe_name": "kashan 2024",
+    "avatar_id": 0
+   },
+   {
+    "id": 5875,
+    "name": "Ghooye Khaste",
+    "rank": 7,
+    "xp": 2505628,
+    "level": 213,
+    "tribe_id": 402,
+    "tribe_name": "*hell*",
+    "avatar_id": 0
+   },
+   {
+    "id": 1681,
+    "name": "loooo",
+    "rank": 8,
+    "xp": 2073691,
+    "level": 199,
+    "tribe_id": 36,
+    "tribe_name": "Etehad",
+    "avatar_id": 0
+   },
+   {
+    "id": 89,
+    "name": "Killer",
+    "rank": 9,
+    "xp": 1778504,
+    "level": 188,
+    "tribe_id": 806,
+    "tribe_name": "Ninja",
+    "avatar_id": 0
+   },
+   {
+    "id": 15019,
+    "name": "ცoც ოarℓεყ",
+    "rank": 10,
+    "xp": 1726112,
+    "level": 186,
+    "tribe_id": 529,
+    "tribe_name": "*خسته زمونه*",
+    "avatar_id": 0
+   },
+   {
+    "id": 27218,
+    "name": "ninja01",
+    "rank": 11,
+    "xp": 1622709,
+    "level": 182,
+    "tribe_id": 803,
+    "tribe_name": "ninja...",
+    "avatar_id": 0
+   },
+   {
+    "id": 32428,
+    "name": "iliaa",
+    "rank": 12,
+    "xp": 1570314,
+    "level": 179,
+    "tribe_id": 874,
+    "tribe_name": "lord of war‌",
+    "avatar_id": 106
+   },
+   {
+    "id": 12469,
+    "name": "javad007",
+    "rank": 13,
+    "xp": 1569274,
+    "level": 179,
+    "tribe_id": 211,
+    "tribe_name": "((کیمیا))",
+    "avatar_id": 0
+   },
+   {
+    "id": 21,
+    "name": "『ᴍᴅɪᴏ』",
+    "rank": 14,
+    "xp": 1522194,
+    "level": 177,
+    "tribe_id": 0,
+    "tribe_name": null,
+    "avatar_id": 0
+   },
+   {
+    "id": 2442,
+    "name": "☆♢♧●mohamad●♤♡☆",
+    "rank": 15,
+    "xp": 1363274,
+    "level": 170,
+    "tribe_id": 75,
+    "tribe_name": "♔DaRkSiDe♔",
+    "avatar_id": 0
+   },
+   {
+    "id": 2445,
+    "name": "¤RaZoR¤",
+    "rank": 16,
+    "xp": 1322214,
+    "level": 168,
+    "tribe_id": 493,
+    "tribe_name": "-IR-",
+    "avatar_id": 0
+   },
+   {
+    "id": 9919,
+    "name": " \" M.H \"",
+    "rank": 17,
+    "xp": 1283381,
+    "level": 167,
+    "tribe_id": 211,
+    "tribe_name": "((کیمیا))",
+    "avatar_id": 0
+   },
+   {
+    "id": 1426,
+    "name": "scary ghost",
+    "rank": 18,
+    "xp": 1283164,
+    "level": 166,
+    "tribe_id": 128,
+    "tribe_name": "PoWeR MoD",
+    "avatar_id": 0
+   },
+   {
+    "id": 8430,
+    "name": "☆RAHA☆",
+    "rank": 19,
+    "xp": 1266622,
+    "level": 166,
+    "tribe_id": 0,
+    "tribe_name": null,
+    "avatar_id": 0
+   },
+   {
+    "id": 3173,
+    "name": "✠αℳɪⓝ-α℘ℳ✠",
+    "rank": 20,
+    "xp": 1205376,
+    "level": 163,
+    "tribe_id": 75,
+    "tribe_name": "♔DaRkSiDe♔",
+    "avatar_id": 0
+   },
+   {
+    "id": 9912,
+    "name": "ѧʟí",
+    "rank": 21,
+    "xp": 1196080,
+    "level": 162,
+    "tribe_id": 366,
+    "tribe_name": "sib🍎",
+    "avatar_id": 0
+   },
+   {
+    "id": 4325,
+    "name": "Amir.A",
+    "rank": 22,
+    "xp": 1167926,
+    "level": 161,
+    "tribe_id": 36,
+    "tribe_name": "Etehad",
+    "avatar_id": 0
+   },
+   {
+    "id": 1667,
+    "name": "farzam.mvk",
+    "rank": 23,
+    "xp": 1101982,
+    "level": 157,
+    "tribe_id": 36,
+    "tribe_name": "Etehad",
+    "avatar_id": 0
+   }
+  ],
+  "near_players": [
+   {
+    "id": 5072,
+    "name": "tggg left",
+    "rank": 11473,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -125,
+    "tribe_name": "tribe1543319661",
+    "avatar_id": 0
+   },
+   {
+    "id": 4458,
+    "name": "@mîrr",
+    "rank": 11474,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -110,
+    "tribe_name": "tribe1543250344",
+    "avatar_id": 0
+   },
+   {
+    "id": 4398,
+    "name": "ufg",
+    "rank": 11475,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -108,
+    "tribe_name": "tribe1543248714",
+    "avatar_id": 0
+   },
+   {
+    "id": 4338,
+    "name": " l=p",
+    "rank": 11476,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -107,
+    "tribe_name": "tribe1543246960",
+    "avatar_id": 0
+   },
+   {
+    "id": 4193,
+    "name": "y hu",
+    "rank": 11477,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -103,
+    "tribe_name": "tribe1543241265",
+    "avatar_id": 0
+   },
+   {
+    "id": 4022,
+    "name": "*Amir Hoseyn-R*",
+    "rank": 11478,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -99,
+    "tribe_name": "tribe1543236583",
+    "avatar_id": 0
+   },
+   {
+    "id": 4000,
+    "name": "kcdkdkd",
+    "rank": 11479,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -94,
+    "tribe_name": "tribe1543232353",
+    "avatar_id": 0
+   },
+   {
+    "id": 3994,
+    "name": "ااسیذیدبتلم",
+    "rank": 11480,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -98,
+    "tribe_name": "tribe1543235437",
+    "avatar_id": 0
+   },
+   {
+    "id": 3848,
+    "name": "rudimentary",
+    "rank": 11481,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -90,
+    "tribe_name": "tribe1543224844",
+    "avatar_id": 0
+   },
+   {
+    "id": 3726,
+    "name": "ERRTORBOO",
+    "rank": 11482,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -90,
+    "tribe_name": "tribe1543224844",
+    "avatar_id": 0
+   },
+   {
+    "id": 3467,
+    "name": "656",
+    "rank": 11483,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -83,
+    "tribe_name": "tribe1543201064",
+    "avatar_id": 0
+   },
+   {
+    "id": 33877,
+    "name": "FazelFarmerAbi",
+    "rank": 11484,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -986,
+    "tribe_name": "tribe1795641676",
+    "avatar_id": 0
+   },
+   {
+    "id": 3372,
+    "name": "pspspsskcnfj",
+    "rank": 11485,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -81,
+    "tribe_name": "tribe1543185594",
+    "avatar_id": 0
+   },
+   {
+    "id": 33518,
+    "name": "Salar",
+    "rank": 11486,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -977,
+    "tribe_name": "tribe1788579046",
+    "avatar_id": 0
+   },
+   {
+    "id": 33486,
+    "name": "SaraViimtazh",
+    "rank": 11487,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -976,
+    "tribe_name": "tribe1788244182",
+    "avatar_id": 0
+   },
+   {
+    "id": 32727,
+    "name": "луоу",
+    "rank": 11488,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -953,
+    "tribe_name": "tribe1773480647",
+    "avatar_id": 0
+   },
+   {
+    "id": 32584,
+    "name": "dumpa",
+    "rank": 11489,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -948,
+    "tribe_name": "tribe1770438603",
+    "avatar_id": 0
+   },
+   {
+    "id": 32560,
+    "name": "AmadeusVD",
+    "rank": 11490,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -947,
+    "tribe_name": "tribe1769936332",
+    "avatar_id": 0
+   },
+   {
+    "id": 31971,
+    "name": "malik",
+    "rank": 11491,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -929,
+    "tribe_name": "tribe1761851938",
+    "avatar_id": 0
+   },
+   {
+    "id": 31723,
+    "name": "Spartam",
+    "rank": 11492,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -923,
+    "tribe_name": "tribe1759514939",
+    "avatar_id": 0
+   },
+   {
+    "id": 3169,
+    "name": "tod",
+    "rank": 11493,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -74,
+    "tribe_name": "tribe1543170700",
+    "avatar_id": 0
+   },
+   {
+    "id": 3154,
+    "name": "zed4",
+    "rank": 11494,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -74,
+    "tribe_name": "tribe1543170700",
+    "avatar_id": 0
+   },
+   {
+    "id": 30517,
+    "name": "samanyellow",
+    "rank": 11495,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -894,
+    "tribe_name": "tribe1755067755",
+    "avatar_id": 0
+   },
+   {
+    "id": 30322,
+    "name": "Gamepower570",
+    "rank": 11496,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -886,
+    "tribe_name": "tribe1753412230",
+    "avatar_id": 0
+   },
+   {
+    "id": 2890,
+    "name": "       djdjdj",
+    "rank": 11497,
+    "xp": 37,
+    "level": 4,
+    "tribe_id": -42,
+    "tribe_name": "tribe1543114090",
+    "avatar_id": 0
+   }
+  ],
+  "rank": 11484
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "status": true,
+ "data": [
+  {
+   "id": 16072,
+   "base_card_id": 157,
+   "power": 40,
+   "card_id": 695941,
+   "bid_count": 1,
+   "max_bid": 240,
+   "max_bidder_id": 10,
+   "max_bidder_name": "Marlen88",
+   "owner_name": "FazelFarmerAbi",
+   "owner_id": 33877,
+   "created_at": 1795709342,
+   "activity_status": 1
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+# Secrets & local state — never commit
+account.json
+live_session.json
+live_session_*.json
+admin/admin_config.json
+debug.keystore
+*.keystore
+server/fruitcraft.db
+server/*.db-journal
+server/access.log
+server/server.log
+server/data/shopitems_live.json
+
+# Live-server research dumps (contain account data)
+live_research.json
+live_fresh_player.json
+player_state.json
+opponents.json
+quest_result.json
+server_cards.json
+base_cards.json
+dbg*.png
+
+# Build artifacts & caches
+__pycache__/
+*.pyc
+build_tmp/
+.DS_Store
+
+# Large extracted game assets are regenerated from the APK:
+#   python3 extract_car.py  (see docs/PATCHING.md)
+# extracted/ is committed only partially (see repo notes); images live in the APK.

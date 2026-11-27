@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Gift Codes — Fruitcraft Admin{% endblock %}
+{% block content %}
+<h1>Gift Codes</h1>
+<p class="muted">Stored in the <code>kv</code> table as <code>gift_&lt;code&gt;</code> → JSON reward
+  (e.g. <code>{"gold": 1000}</code>). Players redeem via <code>/player/redeemgift</code>.</p>
+
+<section class="panel">
+  <h2>Create / update code</h2>
+  <form method="post" action="{{ url_for('gifts_save') }}" class="inline-form">
+    <label>Code <input name="code" required placeholder="WELCOME2026"></label>
+    <label>Reward (JSON) <input name="reward" required placeholder='{"gold": 1000}'></label>
+    <button class="btn btn-green" type="submit">Save</button>
+  </form>
+</section>
+
+<table class="data">
+  <tr><th>Key</th><th>Code</th><th>Reward</th><th>Actions</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td><code>{{ r.k }}</code></td>
+    <td>{{ r.k[5:] }}</td>
+    <td>
+      <form class="inline-form" method="post" action="{{ url_for('gifts_save') }}">
+        <input type="hidden" name="code" value="{{ r.k[5:] }}">
+        <input name="reward" value="{{ r.v }}" class="wide">
+        <button class="btn btn-tiny btn-green">Update</button>
+      </form>
+    </td>
+    <td>
+      <form method="post" action="{{ url_for('gifts_delete') }}">
+        <input type="hidden" name="k" value="{{ r.k }}">
+        <button class="btn btn-tiny btn-red">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  {% if not rows %}<tr><td colspan="4" class="muted">No gift codes defined.</td></tr>{% endif %}
+</table>
+{% endblock %}

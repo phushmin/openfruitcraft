@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% block title %}Player {{ p.name }} — Fruitcraft Admin{% endblock %}
+{% block content %}
+<div class="detail-head">
+  <img class="avatar avatar-big" src="{{ url_for('avatar_image', avatar_id=p.avatar_id) }}" alt="">
+  <div>
+    <h1>{{ p.name }} <span class="muted">#{{ p.id }}</span>
+      {% if p.blocked %}<span class="badge badge-blocked">BLOCKED</span>{% endif %}</h1>
+    <p class="muted">
+      udid: <code>{{ p.udid }}</code> &middot;
+      restore: <code>{{ p.restore_key }}</code> &middot;
+      created {{ p.created_at | ts }} &middot;
+      last login {{ p.last_login | ago }}
+    </p>
+  </div>
+  <div class="actions detail-actions">
+    <form method="post" action="{{ url_for('player_toggle_block', pid=p.id) }}">
+      <button class="btn {{ 'btn-green' if p.blocked else 'btn-orange' }}">
+        {{ 'Unblock account' if p.blocked else 'Block account' }}</button>
+    </form>
+    <form method="post" action="{{ url_for('players_delete', pid=p.id) }}"
+          onsubmit="return confirm('Delete player {{ p.name }}?')">
+      <button class="btn btn-red">Delete player</button>
+    </form>
+    <a class="btn" href="{{ url_for('players') }}">Back</a>
+  </div>
+</div>
+
+<section class="panel">
+  <h2>Profile <span class="muted small">(edit any field — changes save automatically)</span></h2>
+  <div class="edit-grid">
+    {% for field, label in [
+      ('name', 'Name'), ('realname', 'Real name'), ('gold', 'Gold'), ('nectar', 'Nectar'),
+      ('xp', 'XP'), ('level', 'Level'), ('weekly_score', 'Weekly score'),
+      ('potion_number', 'Potion number'), ('tutorial_id', 'Tutorial ID'),
+      ('tutorial_index', 'Tutorial index'), ('lang', 'Language'),
+      ('restore_key', 'Restore key'), ('avatar_id', 'Avatar ID'),
+      ('league_id', 'League ID'), ('league_rank', 'League rank'),
+      ('bank_balance', 'Bank balance'), ('hero_id', 'Hero ID')] %}
+      <label class="inline-edit">
+        <span>{{ label }}</span>
+        <input data-pid="{{ p.id }}" data-field="{{ field }}"
+               data-type="{{ 'int' if field not in ('name','realname','lang','restore_key') else 'text' }}"
+               value="{{ p[field] if p[field] is not none else '' }}">
+      </label>
+    {% endfor %}
+    <label class="inline-edit">
+      <span>Blocked</span>
+      <input data-pid="{{ p.id }}" data-field="blocked" data-type="int"
+             type="number" min="0" max="1" value="{{ p.blocked or 0 }}">
+    </label>
+    <label class="inline-edit">
+      <span>Tribe</span>
+      <select data-pid="{{ p.id }}" data-field="tribe_id" data-type="int">
+        <option value="0">— no tribe —</option>
+        {% for t in tribes %}
+        <option value="{{ t.id }}" {{ 'selected' if p.tribe_id == t.id }}>{{ t.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="inline-edit">
+      <span>Tribe role</span>
+      <select data-pid="{{ p.id }}" data-field="tribe_role" data-type="text">
+        {% for r in ['', 'member', 'elder', 'cochief', 'chief'] %}
+        <option value="{{ r }}" {{ 'selected' if p.tribe_role == r }}>{{ r or '(empty)' }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <div id="save-status" class="save-status"></div>
+</section>
+
+<section class="panel">
+  <h2>Cards <span class="muted">({{ cards | length }})</span></h2>
+  <details class="add-card">
+    <summary>Add card</summary>
+    <form method="post" action="{{ url_for('player_card_add', pid=p.id) }}" class="inline-form">
+      <label>Card <select name="base_card_id" required>
+        {% for f in fruit_list %}
+        <optgroup label="{{ f.name }}">
+          {% for c in cards_by_fruit[f.id|string] %}
+          <option value="{{ c.id }}">{{ c.name }} (power {{ c.power }}, rarity {{ c.rarity }})</option>
+          {% endfor %}
+        </optgroup>
+        {% endfor %}
+      </select></label>
+      <label>Power <input name="power" type="number" placeholder="default"></label>
+      <button class="btn btn-green" type="submit">Add</button>
+    </form>
+  </details>
+
+  <div class="card-grid">
+    {% for c in cards %}
+    {% set cd = card_def(c.base_card_id) %}
+    <div class="card-tile">
+      <img src="{{ url_for('card_image', base_card_id=c.base_card_id) }}" alt="{{ cd.name or c.base_card_id }}">
+      <div class="card-name">{{ cd.name or ('Card ' ~ c.base_card_id) }}</div>
+      <div class="card-meta">
+        <span class="badge" style="background:{{ rarity_color(cd.rarity) }}">R{{ cd.rarity or '?' }}</span>
+        <span class="muted small">{{ fruit_name(cd.fruitId) if cd else '' }}</span>
+      </div>
+      <form class="card-power" method="post" action="{{ url_for('card_set', card_id=c.id) }}">
+        <input type="hidden" name="action" value="power">
+        <span title="power">⚡</span>
+        <input name="power" type="number" value="{{ c.power }}">
+        <button class="btn btn-tiny btn-green" type="submit">Set</button>
+      </form>
+      <div class="card-cd">Cooldown:
+        {% if cooldown_remaining(c) > 0 %}
+          <b class="cd-active">{{ cooldown_remaining(c) }}s</b>
+        {% else %}<b>ready</b>{% endif %}
+      </div>
+      <div class="actions">
+        <form method="post" action="{{ url_for('card_set', card_id=c.id) }}">
+          <input type="hidden" name="action" value="reset_cooldown">
+          <button class="btn btn-tiny" type="submit">Reset CD</button>
+        </form>
+        <form method="post" action="{{ url_for('card_delete', card_id=c.id) }}"
+              onsubmit="return confirm('Delete this card?')">
+          <button class="btn btn-tiny btn-red" type="submit">Delete</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Sessions <span class="muted">({{ sessions | length }})</span></h2>
+  <table class="data">
+    <tr><th>Cookie</th><th>Created</th><th></th></tr>
+    {% for s in sessions %}
+    <tr>
+      <td><code>{{ s.cookie[:16] }}…</code></td>
+      <td>{{ s.created_at | ts }}</td>
+      <td>
+        <form method="post" action="{{ url_for('sessions_revoke') }}">
+          <input type="hidden" name="cookie" value="{{ s.cookie }}">
+          <button class="btn btn-tiny btn-red">Revoke</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

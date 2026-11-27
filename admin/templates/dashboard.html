@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — Fruitcraft Admin{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="stat-grid">
+  <div class="stat"><span class="num">{{ stats.players }}</span><span class="lbl">Players</span></div>
+  <div class="stat"><span class="num">{{ stats.sessions }}</span><span class="lbl">Active sessions</span></div>
+  <div class="stat"><span class="num">{{ stats.battles }}</span><span class="lbl">Battles</span></div>
+  <div class="stat"><span class="num">{{ stats.tribes }}</span><span class="lbl">Tribes</span></div>
+  <div class="stat"><span class="num">{{ stats.cards }}</span><span class="lbl">Owned cards</span></div>
+  <div class="stat"><span class="num">{{ stats.auction_open }}</span><span class="lbl">Open auctions</span></div>
+  <div class="stat gold"><span class="num">{{ stats.gold_total }}</span><span class="lbl">Total gold</span></div>
+  <div class="stat gold"><span class="num">{{ stats.gold_avg }}</span><span class="lbl">Avg gold / player</span></div>
+  <div class="stat"><span class="num">{{ stats.nectar_total }}</span><span class="lbl">Total nectar</span></div>
+  <div class="stat"><span class="num">{{ stats.blocked }}</span><span class="lbl">Blocked players</span></div>
+</div>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>server/access.log (tail)</h2>
+    <pre class="log">{{ log_lines | join('\n') }}</pre>
+  </section>
+
+  <section class="panel">
+    <h2>Recent battles</h2>
+    {% if recent_battles %}
+    <table>
+      <tr><th>#</th><th>Attacker</th><th>Defender</th><th>Outcome</th><th>Gold</th><th>When</th></tr>
+      {% for b in recent_battles %}
+      <tr>
+        <td>{{ b.id }}</td>
+        <td>{% if b.attacker_id %}<a href="{{ url_for('player_detail', pid=b.attacker_id) }}">{{ b.aname or '?' }}</a>{% else %}—{% endif %}</td>
+        <td>{% if b.defender_id %}<a href="{{ url_for('player_detail', pid=b.defender_id) }}">{{ b.dname or '?' }}</a>{% else %}—{% endif %}</td>
+        <td>{{ 'Win' if b.outcome else 'Loss' }}</td>
+        <td>{{ b.gold_delta }}</td>
+        <td>{{ b.created_at | ago }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="muted">No battles yet.</p>{% endif %}
+
+    <h2>Newest players</h2>
+    <table>
+      <tr><th>#</th><th>Name</th><th>Level</th><th>Gold</th><th>Joined</th></tr>
+      {% for p in recent_players %}
+      <tr>
+        <td>{{ p.id }}</td>
+        <td><a href="{{ url_for('player_detail', pid=p.id) }}">{{ p.name }}</a>
+            {% if p.blocked %}<span class="badge badge-blocked">blocked</span>{% endif %}</td>
+        <td>{{ p.level }}</td>
+        <td>{{ p.gold }}</td>
+        <td>{{ p.created_at | ago }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </section>
+</div>
+{% endblock %}
