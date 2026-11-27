@@ -33,3 +33,5 @@ build_tmp/
 
 server/fruitcraft.db-shm
 server/fruitcraft.db-wal
+admin/admin_panel.log
+admin/*.log
