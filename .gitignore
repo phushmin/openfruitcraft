@@ -30,3 +30,6 @@ build_tmp/
 # Large extracted game assets are regenerated from the APK:
 #   python3 extract_car.py  (see docs/PATCHING.md)
 # extracted/ is committed only partially (see repo notes); images live in the APK.
+
+server/fruitcraft.db-shm
+server/fruitcraft.db-wal
