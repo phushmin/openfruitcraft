@@ -415,25 +415,41 @@ def scenario_blocked_account():
 
 
 def scenario_chat_hub():
-    print('== scenario: chat hub (NoobHub TCP 1337)')
+    print('== scenario: chat hub (NoobHub TCP 1337, real relay + echo)')
     import socket
-    KEY = b'floatint201412bool23string'
+    import time as _t
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'server'))
+    from codec import CHAT_XOR_KEY, xor_encrypt as _xe, xor_decrypt as _xd
+
+    def frame(tag, obj):
+        end = b'__ENDSUBSCRIBE__' if tag == b'__SUBSCRIBE__' else b'__JSON__END__'
+        return tag + _xe(json.dumps(obj), CHAT_XOR_KEY).encode() + end
+
     try:
-        s = socket.create_connection(('127.0.0.1', 1337), timeout=5)
-        s.sendall(b'__SUBSCRIBE__' + KEY + b'__ENDSUBSCRIBE__' + b'testchannel')
-        s.settimeout(3)
-        try:
-            s.recv(1024)
-        except socket.timeout:
-            pass
-        frame = b'__JSON__START__{"msg":"hello"}__JSON__END__'
-        s.sendall(frame)
-        # second subscriber would receive; just verify server accepted frames
-        s.sendall(b'__UNSUBSCRIBE__' + KEY + b'__ENDUNSUBSCRIBE__')
-        s.close()
-        check('chat hub accepts subscribe/publish/unsubscribe', True)
+        s1 = socket.create_connection(('127.0.0.1', 1337), timeout=5)
+        s2 = socket.create_connection(('127.0.0.1', 1337), timeout=5)
+        room = f'testroom{_t.time()}'
+        for s in (s1, s2):
+            s.sendall(frame(b'__SUBSCRIBE__', room))
+        _t.sleep(0.5)
+        msg = {"push_message_type": "chat", "text": "hello", "sender": "Tester",
+               "messageType": 1, "creationDate": int(_t.time()), "id": 1, "timestamp": 0}
+        s1.sendall(frame(b'__JSON__START__', msg))
+        _t.sleep(1.2)
+        ok_all = True
+        for s in (s2, s1):
+            s.settimeout(2)
+            try:
+                data = s.recv(65536)
+                i = data.find(b'__JSON__START__')
+                got = json.loads(_xd(data[i + 15:data.find(b'__JSON__END__')].decode(), CHAT_XOR_KEY))
+                ok_all = ok_all and got.get('text') == 'hello'
+            except Exception:
+                ok_all = False
+        s1.close(); s2.close()
+        check('chat hub relays to others + echoes to sender', ok_all)
     except Exception as e:
-        check('chat hub accepts subscribe/publish/unsubscribe', False, str(e)[:60])
+        check('chat hub relays to others + echoes to sender', False, str(e)[:60])
 
 
 def scenario_new_endpoints():
